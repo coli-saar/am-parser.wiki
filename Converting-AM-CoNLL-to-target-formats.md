@@ -16,7 +16,7 @@ The Relabel script actually looks for "metadata" in the `<outdir>`, so maybe use
 ## AM-CoNLL to DM
 
 ```
-java -cp am-tools-all.jar de.saar.coli.amrtagging.formalisms.sdp.dm.tools.ToSdpCorpus -c <x.amconll> -o <outdir> [-g <gold.sdp>]
+java -cp am-tools-all.jar de.saar.coli.amrtagging.formalisms.sdp.dm.tools.ToSDPCorpus -c <x.amconll> -o <outdir> [-g <gold.sdp>]
 ```
 
 The -g option is optional; use it if you directly want evaluation results.
