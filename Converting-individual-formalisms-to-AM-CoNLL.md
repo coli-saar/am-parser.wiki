@@ -14,6 +14,13 @@ java -cp build/libs/am-tools-all.jar de.saar.coli.amrtagging.formalisms.eds.tool
 
 Here `<eds_train.amr.txt>` is the EDS training corpus, in AMR format. On the servers, you can find it in `/proj/irtg/amrtagging/SDP/EDS/raw_data/real_train.amr.txt`. The converter will write the corpus into the `eds` directory, and will print error messages to the console for graphs which can't be decomposed.
 
+# Drawing dot graphs
+
+When a CreateCorpus program can't decompose a graph, it will print that graph out in [graphviz](https://www.graphviz.org/) format. You can copy & paste the graph description in a new file (e.g. `x.dot`) and then create a PDF as follows:
+
+```
+dot -Tpdf x.dot -o x.pdf
+```
 
 
 
