@@ -23,5 +23,25 @@ When a CreateCorpus program can't decompose a graph, it will print that graph ou
 dot -Tpdf x.dot -o x.pdf
 ```
 
+# MRP
+## DM and PSD
+First, you might need to bundle the companion data:
+```
+cd companion/dm
+cat *.conllu > ../wsj.conllu
+```
+Then we need to split into training and development set:
+```
+java -cp build/libs/am-tools-all.jar de.saar.coli.amrtagging.mrp.tools.SeparateTrainDev --mrp <path_to_data.mrp>
+```
+Now we can decompose the graphs. This will take a few hours:
+```
+java -Xmx600g -cp build/libs/am-tools-all.jar de.saar.coli.amrtagging.mrp.tools.CreateCorpusParallel --mrp <training_data.mrp> --companion <path_to_companion_data.conllu> --prefix train --outPath <path_where_to_write> --threadTimeout 1800 --threads 50 &> <LOG_FILE.log>
+```
+If you want to have a decomposition of the dev data, run this:
+```
+java -Xmx600g -cp build/libs/am-tools-all.jar de.saar.coli.amrtagging.mrp.tools.CreateCorpusParallel --mrp <dev_data.mrp> --companion <path_to_companion_data.conllu> --prefix dev --outPath <path_where_to_write> --threadTimeout 1800 --threads 50 --vocab <path_to_supertags.txt> &> <LOG_FILE.log>
+```
+The vocab parameter tells the decomposition what the exact string representation of the supertags should be.
 
 
