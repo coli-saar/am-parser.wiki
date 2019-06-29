@@ -43,5 +43,6 @@ If you want to have a decomposition of the dev data (recommended), run this:
 java -Xmx600g -cp build/libs/am-tools-all.jar de.saar.coli.amrtagging.mrp.tools.CreateCorpusParallel --mrp <dev_data.mrp> --companion <path_to_companion_data.conllu> --prefix dev --outPath <path_where_to_write> --threadTimeout 1800 --threads 50 --vocab <path_to_supertags.txt> &> <LOG_FILE.log>
 ```
 The vocab parameter tells the decomposition what the exact string representation of the supertags should be.
+This data will be referred to as gold-dev.
 
 
