@@ -21,8 +21,11 @@ java -cp am-tools-all.jar de.saar.coli.amrtagging.formalisms.sdp.dm.tools.ToSDPC
 
 The -g option is optional; use it if you directly want evaluation results.
 
-
-
-
-
 # MRP file format
+The conversion from amconll to MRP will only work properly if the amconll file contains then right information. In particular, that means that the amconll file should be created either by the [decomposition](https://github.com/coli-saar/am-parser/wiki/Converting-individual-formalisms-to-AM-CoNLL#mrp) or by the _MRP_ dev/test data preparation (and then annotated by the parser).
+
+Then, simply call:
+```
+java -cp am-tools-all.jar de.saar.coli.amrtagging.mrp.tools.EvaluateMRP --corpus <system_output> --out <where to store.mrp>
+```
+The appropriate graph formalism will be read from the amconll file.
