@@ -34,11 +34,11 @@ Then we need to split into training and development set:
 ```
 java -cp build/libs/am-tools-all.jar de.saar.coli.amrtagging.mrp.tools.SeparateTrainDev --mrp <path_to_data.mrp>
 ```
-Now we can decompose the graphs. This will take a few hours:
+Now we can decompose the graphs. This will take a few hours and will produce the file train.amconll and train-supertags.txt:
 ```
 java -Xmx600g -cp build/libs/am-tools-all.jar de.saar.coli.amrtagging.mrp.tools.CreateCorpusParallel --mrp <training_data.mrp> --companion <path_to_companion_data.conllu> --prefix train --outPath <path_where_to_write> --threadTimeout 1800 --threads 50 &> <LOG_FILE.log>
 ```
-If you want to have a decomposition of the dev data, run this:
+If you want to have a decomposition of the dev data (recommended), run this:
 ```
 java -Xmx600g -cp build/libs/am-tools-all.jar de.saar.coli.amrtagging.mrp.tools.CreateCorpusParallel --mrp <dev_data.mrp> --companion <path_to_companion_data.conllu> --prefix dev --outPath <path_where_to_write> --threadTimeout 1800 --threads 50 --vocab <path_to_supertags.txt> &> <LOG_FILE.log>
 ```
