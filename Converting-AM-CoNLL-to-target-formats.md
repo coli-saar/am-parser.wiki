@@ -29,3 +29,9 @@ Then, simply call:
 java -cp am-tools-all.jar de.saar.coli.amrtagging.mrp.tools.EvaluateMRP --corpus <system_output> --out <where to store.mrp>
 ```
 The appropriate graph formalism will be read from the amconll file.
+## AMR
+The conversion from amconll to MRP for AMR currently requires to call a separate class:
+```
+java -cp am-tools-all.jar de.saar.coli.amrtagging.mrp.tools.EvaluateAMR --corpus <system_output> --out <where to store.mrp> --wn /path/to/wordnet/3.0/dict/ --lookup path/to/lookup/
+```
+The `path/to/lookup/` should contain the files `nameLookup.txt, nameTypeLookup.txt, wikiLookup.txt, words2labelsLookup.txt` that the AMR preprocessing produces.
