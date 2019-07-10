@@ -59,3 +59,5 @@ After the preprocessing is done, we need to create the amconll file. Currently, 
 java -cp build/libs/am-tools-all.jar de.saar.coli.amrtagging.formalisms.amr.tools.ToAMConll --corpusPath <nnData> -o <output path>
 ```
 This will create the file `corpus.amconll` in `<output path>`.`<nnData>` is one of the sub-directories of the `nnData` produced by the AMR preprocessing. It should at least contain these files: `sentences.txt, literal.txt, pos.txt, ops.txt, tags.txt, labels.txt`
+
+If you don't need NE tags and it's too slow, you can comment out 3 or 4 lines in ToAMConll.java that are responsible for that (starting with `List<String> nerTags = stanfSent.nerTags();`)
