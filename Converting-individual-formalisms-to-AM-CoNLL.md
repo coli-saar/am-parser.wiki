@@ -51,3 +51,11 @@ The process is the same as for DM and PSD, just supply the correct EDS files ins
 ```
 java -Xmx600g -cp build/libs/am-tools-all.jar de.saar.coli.amrtagging.mrp.tools.CreateCorpusAlternativeParallel --mrp <training_data.mrp> --companion <path_to_companion_data.conllu> -tc <path_to_companion_data.conllu>  --prefix train --outPath <path_where_to_write> --timeout 1800 --sort &> <LOG_FILE.log>
 ```
+
+## AMR
+_(Warning: this pipeline still uses CoreNLP as of 10th of July)_
+After the preprocessing is done, we need to create the amconll file. Currently, this is done as follows:
+```
+java -cp build/libs/am-tools-all.jar de.saar.coli.amrtagging.formalisms.amr.tools.ToAMConll --corpusPath <nnData> -o <output path>
+```
+This will create the file `corpus.amconll` in `<output path>`.`<nnData>` is one of the sub-directories of the `nnData` produced by the AMR preprocessing. It should at least contain these files: `sentences.txt, literal.txt, pos.txt, ops.txt, tags.txt, labels.txt`
