@@ -199,3 +199,13 @@ This will create a `data` directory in `<dir name>`. `<dir name>` should then lo
 The subdirectories of `nnData` are needed to follow the procedure here: https://github.com/coli-saar/am-parser/wiki/Converting-individual-formalisms-to-AM-CoNLL#amr
 
 The files `nameLookup.txt, nameTypeLookup.txt, wikiLookup.txt, words2labelsLookup.txt` from `data/alto/train` will be needed for relabeling (described here: https://github.com/coli-saar/am-parser/wiki/Converting-AM-CoNLL-to-target-formats#amr)
+
+NOTE: Sometimes it seems Bash won't let you do this, but a quick way to get a timestamp is to call 
+```
+time ./preprocess-no-baseline.sh -m <corpus>
+```
+instead of 
+```
+bash preprocess-no-baseline.sh -m <corpus>
+```
+This will print the time elapsed to the terminal, though not to the logfile.
