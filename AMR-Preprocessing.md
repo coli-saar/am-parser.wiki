@@ -3,7 +3,7 @@ To preprocess the AMR corpus, currently the quickest way is:
 
 1. Make sure your corpus directory is in the following format: `<dir name>/corpus/training, <dir name>/corpus/dev, <dir name>/corpus/test`.
 
-2. Get preprocess-no-baseline.sh from this repository (in scripts) and put it next to it.
+2. Get `preprocess-no-baseline.sh` from this repository (in `scripts`) and put it next to it.
 
 3. Get the `resources` directory. The contents of it can be found on our servers in: `/proj/irtg/amrtagging/amr-dependency-july2019/amr-dependency/data/`
 
@@ -62,7 +62,7 @@ where `mini` is the corpus that we want to process, it could also have files in 
       :degree (e / extreme))
 ```
 # Running the preprocessing
-Make sure, that `preprocess-no-baseline.sh` points to your place where `am-tools-all.jar` is stored and that you give it enough memory and threads. Then call:
+Make sure that `preprocess-no-baseline.sh` points to your place where `am-tools-all.jar` is stored and that you give it enough memory and threads. Then call:
 ```
 bash preprocess-no-baseline.sh -m <dir name>
 ```
