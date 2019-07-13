@@ -209,3 +209,12 @@ instead of
 bash preprocess-no-baseline.sh -m <corpus>
 ```
 This will print the time elapsed to the terminal, though not to the logfile.
+
+
+# Using MRP companion data
+
+The [MRP 2019 shared task](http://mrp.nlpl.eu/) bundles each corpus (including AMR) with companion data, which contains the tokenized, POS tagged, and lemmatized strings. You can use the companion data in preprocessing as follows:
+
+* make the companion data available in a directory called "companion" which is a sister of "corpus";
+* use the script `mrp-preprocess.sh` instead of `preprocess-no-baseline.sh`.
+
