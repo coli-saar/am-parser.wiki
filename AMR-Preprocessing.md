@@ -218,3 +218,15 @@ The [MRP 2019 shared task](http://mrp.nlpl.eu/) bundles each corpus (including A
 * make the companion data available in a directory called "companion" which is a sister of "corpus";
 * use the script `mrp-preprocess.sh` instead of `preprocess-no-baseline.sh`.
 
+That is, the directory structure should be as follows:
+
+```
+.
+├── mini
+│   └── corpus
+│   └── companion
+│       └── training.conllu
+│       └── dev.conllu
+│       └── test.conllu
+```
+
