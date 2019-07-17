@@ -22,3 +22,5 @@ Every line that starts with # is a comment and can be ignored. For some purposes
 ```
 #raw:New York is great!
 ```
+
+Unparsed AM-CoNLL files (which serve as input to the AM parser) only have meaningful values in columns 1-6, and blank values in the other columns. The AM parser will then output another AM-CoNLL file with the other columns filled in.
