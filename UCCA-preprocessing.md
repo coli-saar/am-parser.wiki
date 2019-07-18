@@ -48,4 +48,7 @@ python ucca/decompress_mrp.py data_ucca/training.mrp data_ucca/training_uncontra
 
 ### Step 6: Compare against original corpus
 
-using mtool
+```
+python ../mtool/main.py --read mrp --score mrp --gold data_ucca/ucca/ewt.mrp data_ucca/training_uncontracted.mrp
+```
+
