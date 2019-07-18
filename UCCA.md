@@ -16,9 +16,11 @@ python3 convert_training_data_into_alto_corpus.py mrp/data/directory companion/t
 
 - This will output two files written in the alto format, training.txt and test.txt in outdir.
 
-- Once we run CreateCorpus from am-tools, we obtain an am-conll file which is then formatted as a .mrp file (the code that does this is not in this folder)
+- Once we run CreateCorpus from am-tools, we obtain an am-conll file.
 
-- With that mrp file, we run:
+- This am-conll file can be converted back to an MRP file using EvaluateMRP in am-tools.
+
+- With that mrp file, we uncontract the edges as follows:
 
 ```bash
 python3 decompress_mrp.py mrp/with/contracted/edges outdir/
