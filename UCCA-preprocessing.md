@@ -14,7 +14,7 @@ mkdir -p data_ucca/alto_corpus
 python ucca/convert_training_into_alto_corpus.py data_ucca/ucca/ data_ucca/companion_tokens/ data_ucca/alto_corpus/
 ```
 
-This will take a few minutes, and will then write two files in Alto format, training.txt and test.txt, to the alto_corpus directory.
+This will take a few minutes, and will then write two files in Alto format, training.txt and dev.txt, to the alto_corpus directory. Moreover, it produces two MRP files that correspond to the split.
 
 ### Step 3: Decompose and write AM-CoNLL file
 
