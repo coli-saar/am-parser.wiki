@@ -1,5 +1,6 @@
 When you want to perform error analysis on AM dependency trees, this can be achieved with the following steps:
 
+`cd` to `analyzers/` and call:
 ```
 python prepare_visualize.py system_output.amconll gold_file.amconll some/directory/
 ```
@@ -8,8 +9,16 @@ Where `system_output.amconll` are the parser outputs, `gold_file.amconll` contai
 Now, we can call MaltEval.jar to visuzalize the trees and explore in the errors:
 
 ```
-java -jar analyzer/MaltEval.jar -g some/directory/gold_file.amconll -s some/directory/system_output.amconll -v 1
+java -jar analyzers/MaltEval.jar -g some/directory/gold_file.amconll -s some/directory/system_output.amconll -v 1
 ``` 
 If you point your cursor on a word, a little label will pop up, telling you its graph fragment and type.
 
 MaltEval is quite powerful, see [here](https://cl.lingfil.uu.se/~nivre/docs/MaltEvalUserGuide.pdf) for a documentation. There's also a paper with some usage examples from [Nilsson and Nivre 2008](http://www.lrec-conf.org/proceedings/lrec2008/pdf/52_paper.pdf).
+
+# Non-comparative visualization
+If you don't want to compare with a gold standard but just want to have a look at AM dependency trees, nearly the same procedure can be used but condensed into a bash script (again, `cd` to `analyzers/`):
+
+```
+bash visualize_am_trees.sh your_file.amconll
+```
+
