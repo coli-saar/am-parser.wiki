@@ -46,9 +46,15 @@ java -Xmx8G -cp ../am-tools/build/libs/am-tools-all.jar de.saar.coli.amrtagging.
 python ucca/decompress_mrp.py data_ucca/training.mrp data_ucca/training_uncontracted.mrp
 ```
 
-### Step 6: Compare against original corpus
+### Step 6: Remove labels
 
 ```
-python ../mtool/main.py --read mrp --score mrp --gold data_ucca/ucca/ewt.mrp data_ucca/training_uncontracted.mrp
+python ucca/remove_labels.py data_ucca/training_uncontracted.mrp data_ucca/training_uncontracted_no_labels.mrp
+```
+
+### Step 7: Compare against original corpus
+
+```
+python ../mtool/main.py --read mrp --score mrp --gold data_ucca/ucca/ewt.mrp data_ucca/training_uncontracted_no_labels.mrp
 ```
 
