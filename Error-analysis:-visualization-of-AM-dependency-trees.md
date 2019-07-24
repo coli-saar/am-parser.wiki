@@ -15,10 +15,19 @@ If you point your cursor on a word, a little label will pop up, telling you its 
 
 MaltEval is quite powerful, see [here](https://cl.lingfil.uu.se/~nivre/docs/MaltEvalUserGuide.pdf) for a documentation. There's also a paper with some usage examples from [Nilsson and Nivre 2008](http://www.lrec-conf.org/proceedings/lrec2008/pdf/52_paper.pdf).
 
+# Full default comparison + visualization
+
+In the `analyzers` folder, run
+
+```
+bash am_comparison_full.sh file1 file2 folder/
+```
+
+where `file1` and `file2` are the original `amconll` files you want to compare (the preparation python script is called within) and `folder` is an empty, existing folder where the results will be put. The bash file is documented/self-explanatory. This will print f-score and LAS/UAS, and will open the visualization tool. More detailed f-scores per dependency labels are printed to a file in the `folder`.
+
 # Non-comparative visualization
 If you don't want to compare with a gold standard but just want to have a look at AM dependency trees, nearly the same procedure can be used but condensed into a bash script (again, `cd` to `analyzers/`):
 
 ```
 bash visualize_am_trees.sh your_file.amconll
 ```
-
