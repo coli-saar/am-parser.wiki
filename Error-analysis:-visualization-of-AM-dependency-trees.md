@@ -23,7 +23,7 @@ MaltEval is quite powerful, see [here](https://cl.lingfil.uu.se/~nivre/docs/Malt
 bash am_comparison_full.sh file1 file2 folder/
 ```
 
-where `file1` and `file2` are the original `amconll` files you want to compare (the preparation python script is called within) and `folder` is an empty, existing folder where the results will be put.
+where `file1` and `file2` are the original `amconll` files you want to compare (this script calls the preparation python script for you) and `folder` is an empty, existing folder where the results will be put.
 
 The bash script is documented/self-explanatory. It prints f-score and LAS/UAS, and will open the visualization tool. More detailed f-scores per dependency labels are printed to a file in the `folder`.
 
