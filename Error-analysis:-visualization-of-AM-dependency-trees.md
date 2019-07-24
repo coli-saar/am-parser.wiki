@@ -17,7 +17,7 @@ MaltEval is quite powerful, see [here](https://cl.lingfil.uu.se/~nivre/docs/Malt
 
 # Full default comparison + visualization
 
-In the `analyzers` folder, run
+`cd` to `analyzers/` and call:
 
 ```
 bash am_comparison_full.sh file1 file2 folder/
