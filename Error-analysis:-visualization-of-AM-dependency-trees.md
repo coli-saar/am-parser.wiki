@@ -6,7 +6,7 @@ python prepare_visualize.py system_output.amconll gold_file.amconll some/directo
 ```
 Where `system_output.amconll` are the parser outputs, `gold_file.amconll` contains gold AM dependency trees and `some/directory/` directory will serve as storage of intermediate files (conll-like files that MaltEval can read). This command intersects the two amconll files and sorts them by sentence length so you can look at short examples first.
 
-Now, we can call MaltEval.jar to visuzalize the trees and explore in the errors:
+Now, we can call [MaltEval.jar](http://www.maltparser.org/malteval.html) to visuzalize the trees and explore in the errors:
 
 ```
 java -jar analyzers/MaltEval.jar -g some/directory/gold_file.amconll -s some/directory/system_output.amconll -v 1
