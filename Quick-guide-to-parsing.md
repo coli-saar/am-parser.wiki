@@ -12,14 +12,14 @@ bash scripts/predict.sh -i INPUT -T DM -o example/
 will create a file `DM.sdp` in the `example` folder with graphs for the sentences in `INPUT`, as well as print evaluation scores compared to the gold graphs in `INPUT`.
 
 # Getting graphs from raw text
-From the main directory, run `bash scripts/predict_raw_text.sh` with the following arguments (or with -h for help):
+From the main directory, run `bash scripts/predict_from_raw_text.sh` with the following arguments (or with -h for help):
 * `-i` the input file with one sentence per line. These must already be tokenized. An example is in `example/input.txt`.
 * `-T` the type of graph bank you want to parse for, e.g. DM, PAS or PSD (EDS and AMR are not yet supported by this script, coming soon).
 * `-o` the desired output folder
 
 For example, say you want to do DM parsing and `INPUT` is the path to your sdp file, then
 ```
-bash scripts/predict_raw_text.sh -i example/input.txt -T DM -o example/
+bash scripts/predict_from_raw_text.sh -i example/input.txt -T DM -o example/
 ``` 
 will create a file `DM.sdp` in the `example` folder with graphs for the sentences in `example/input.txt`.
 
