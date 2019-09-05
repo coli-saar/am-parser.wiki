@@ -25,5 +25,5 @@ will create a file `DM.sdp` in the `example` folder with graphs for the sentence
 
 # Notes
 
-* When run either of the above commands for the first time, they will download large files: our trained model file, a compiled `jar` file to support output graph formats, as well as BERT embeddings.
+* When you run either of the above commands for the first time, they will download large files: our trained model file, a compiled `jar` file to support output graph formats, as well as BERT embeddings.
 * EDS, AMR and UCCA need more complex pre- and postprocessing, we will provide scripts for these formalisms later this fall (2019).
