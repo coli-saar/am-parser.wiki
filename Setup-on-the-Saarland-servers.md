@@ -25,4 +25,4 @@ export https_proxy="http://www-proxy.uni-saarland.de:3128"
 conda activate allennlp
 ```
 
-You should now be good to run this parser. To leave the environment, use `conda deactivate allennlp`.
+This activates the environment at `/proj/irtg.shadow/conda/envs/allennlp`. You should now be good to run this parser. To leave the environment, use `conda deactivate allennlp`.
