@@ -27,6 +27,10 @@ where `file1` and `file2` are the original `amconll` files you want to compare (
 
 The bash script is documented/self-explanatory. It prints f-score and LAS/UAS, and will open the visualization tool. More detailed f-scores per dependency labels are printed to a file in the `folder`.
 
+# Where to find the AM-CoNLL files
+
+On the Coli servers, amconll files that are appropriate for the comparative visualization are on tony-1 in `/local/mlinde/am-parser/data/SemEval/2015/PSD/train/train.amconll` (replace `PSD` by `DM` or `PAS` for the other graphbanks).
+
 # Non-comparative visualization
 If you don't want to compare with a gold standard but just want to have a look at AM dependency trees, nearly the same procedure can be used but condensed into a bash script (again, `cd` to `analyzers/`):
 
