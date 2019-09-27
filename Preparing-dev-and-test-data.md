@@ -8,6 +8,7 @@ The AM parser only reads amconll files as input -- in order to give the dev or t
 
 ### EDS
 - Download https://lindat.mff.cuni.cz/repository/xmlui/handle/11234/1-1956
+- we only need `train.amr.gz` and `test.amr.gz` from the `eds` directory, unpack them.
 - use PrepareTestData in eds.tools
 
 # MRP
