@@ -44,3 +44,33 @@ The quick guide of the [main readme](https://github.com/coli-saar/am-parser/blob
 * AMR 2015 test set (note that the current setup uses a model trained on AMR 2017 as well as lookup data from that corpus for postprocessing, so the results on this set are not comparable): `/proj/irtg/amrtagging/cleanAMRData_02-2019/AMRBank/LDC2015E86/test/`
 
 You can find training and dev sets in similar locations, except apparantly a dev set for EDS (there may not be one?).
+
+# MRP shared task file locations
+The MRP data is all contained in `/proj/irtg/sempardata/mrp`. 
+
+* the subdirectory `LDC2019E45` contains the original data as distributed by the organizers, the companion data and a few preprocessed files, see the `README.txt` in `LDC2019E45`.
+* the subdirectory `eval` contains the test files + companion data.
+* the subdirectory `amconll` contains all files you need to train the parser.
+
+| Formalism | Name of decomposition | Training file | Comment |
+| --- | --- | --- | --- |
+| DM | - | `/proj/irtg/sempardata/mrp/amconll/DM/train/train.amconll` | |
+| PSD | - | `/proj/irtg/sempardata/mrp/amconll/PSD/train/train.amconll` | |
+| EDS | - | `/proj/irtg/sempardata/mrp/amconll/PSD/train/train.amconll` | |
+| AMR | clean_decomp | `/proj/irtg/sempardata/mrp/amconll/AMR/clean_decomp/train/train.amconll` | data used in submitted version, no extensive WordNet use, no CoreNLP |
+| AMR | after-mrp-wn-stanf | `/proj/irtg/sempardata/mrp/amconll/AMR/after-mrp-wn-stanf/train/train.amconll` | version used in paper, labeled as "improved + WordNet/Stanford" |
+| UCCA | very_first | `/proj/irtg/sempardata/mrp/amconll/UCCA/very_first/train/train.amconll` | submitted version |
+| UCCA | af_no_remote |  `/proj/irtg/sempardata/mrp/amconll/UCCA/af_no_remote/train/train.amconll` | "improved version" in paper, no remote edges |
+| UCCA | af_remote |  `/proj/irtg/sempardata/mrp/amconll/UCCA/af_remote/train/train.amconll` | not submitted, same as af_no_remote but remote edges kept |
+
+All folders for a graphbank have a specific structure:
+
+* `train` contains the `train.amconll`
+* `dev` contains an empty amconll file (=only sentences, no AM dep. trees) and corresponds to the *entire* dev set. There is also the file `dev.mrp` that contains the corresponding gold graphs.
+* `gold-dev` contains the AM dependency trees of the subset of the dev set that our heuristics could decompose. There is a corresponding file with gold graphs.
+* there is a folder called `test` that contains an empty amconll file with the test sentences.
+
+In the case of UCCA, there is also another folder that contains the output from the preprocessing (in python) that is used as input to the decomposition.
+
+
+
