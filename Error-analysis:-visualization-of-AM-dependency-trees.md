@@ -29,7 +29,7 @@ The bash script is documented/self-explanatory. It prints f-score and LAS/UAS, a
 
 # Where to find the AM-CoNLL files
 
-On the Coli servers, amconll files that are appropriate for the comparative visualization are on tony-1 in `/local/mlinde/am-parser/data/SemEval/2015/PSD/train/train.amconll` (replace `PSD` by `DM` or `PAS` for the other graphbanks).
+On the Coli servers, amconll files that are appropriate for the comparative visualization are in `/proj/irtg/sempardata/mrp/MRP_upload/PSD` (replace `PSD` by `DM` or `EDS` for the other graphbanks). Note that not all frameworks have the same corpus as train and dev set.
 
 # Non-comparative visualization
 If you don't want to compare with a gold standard but just want to have a look at AM dependency trees, nearly the same procedure can be used but condensed into a bash script (again, `cd` to `analyzers/`):
