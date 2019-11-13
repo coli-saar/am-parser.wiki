@@ -37,3 +37,28 @@ If you don't want to compare with a gold standard but just want to have a look a
 ```
 bash visualize_am_trees.sh your_file.amconll
 ```
+
+# Get PDF with graph for specific sentence
+I've found an interesting sentence with MaltEval, how do I get the corresponding graph?
+1. prerequisite: you have to have [python](https://www.python.org/downloads/), [graphviz](https://graphviz.org/download/) and [mtool](https://github.com/cfmrp/mtool) installed. Moreover you need to have access to the MRP file containing this sentence (internal note: on coli server `/proj/irtg/sempardata/mrp/LDC2019E45/2019/training`).
+2. get the ID of that sentence (not the one MaltEval shows in the bottom table, as the sentences there are sorted by length and numbered accordingly):  
+    2.1 You could get the ID from the amconll file: search for the sentence (or some rare token that occurred in the sentence), the line below the sentence should start with `#id:` followed by the ID. (e.g. the line is `#id:22000001`)  
+    2.2 You could also get the ID by searching for the sentence in the original mrp file. Each graph is a json-object with an `id` as top level key, as well as an `input` key whose value is the raw sentence. Make sure to choose the id-value on the topmost level of the json object: this id has quotation marks around it, unlike the ids of the individual nodes which happen to be integers.   
+    2.3 
+    *Note 1*: hopefully all sentences occur only once in the corpus or duplicates have the same graph.
+    *Note 2*: In the future, there might be some searchable tsv file or a script for this.
+    **TODO** make this step easier.
+3. then ask mtool to read the mrp file and output the graph with the given ID as dot:  
+    ```
+    python /PATH/TO/main.py --strings --id ID_OF_SENTENCE --read mrp --write dot /PATH/TO/MRP/INPUT/mrpfile.mrp /PATH/TO/DOT/OUTPUT/dotfile.dot
+    ```
+    You could also use the same command without the `--strings` option if you prefer character-offsets instead of the string itself.
+4. next, call dot with the newly created dot-file as input and specify the output file name:  
+    ```bash
+    dot -Tpdf /PATH/TO/dotfile.dot -o /PATH/TO/outfile.pdf
+    ```
+5. example:
+    ```bash
+    python ~/Schreibtisch/HiwiAK/mtool/main.py --id 20001001 --read mrp --write dot ./amr/ex_wsj.mrp ./20001001.dot
+    dot -Tpdf ./20001001.dot -o ./20001001.pdf
+    ```
