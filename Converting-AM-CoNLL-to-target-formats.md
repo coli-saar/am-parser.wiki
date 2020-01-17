@@ -13,13 +13,26 @@ Here `<lookupfolder>` is the directory with name lookup files (e.g. `nameLookup.
 
 The Relabel script actually looks for "metadata" in the `<outdir>`, so maybe use the same path for `lookupfolder` and `outdir`?
 
-## AM-CoNLL to DM
-
+## AM-CoNLL to DM and PAS
+If your target format is *.sdp, run this:
 ```
-java -cp am-tools-all.jar de.saar.coli.amrtagging.formalisms.sdp.dm.tools.ToSDPCorpus -c <x.amconll> -o <outdir> [-g <gold.sdp>]
+java -cp am-tools-all.jar de.saar.coli.amrtagging.formalisms.sdp.dm.tools.ToSDPCorpus -c <x.amconll> -o <out file> [-g <gold.sdp>]
 ```
 
 The -g option is optional; use it if you directly want evaluation results.
+
+## AM-CoNLL to PSD
+If your target format is *.sdp, run this:
+```
+java -cp am-tools-all.jar de.saar.coli.amrtagging.formalisms.sdp.psd.tools.ToSDPCorpus -c <x.amconll> -o <out file> [-g <gold.sdp>]
+```
+The -g option is optional; use it if you directly want evaluation results.
+
+## AM-CoNLL to EDS
+The following command will evaluate AM dependency trees to EDS graphs and write them in penman notation and in the notation used by the EDM evaluation script by Jan Buys (see `external_eval_tools/edm/`):
+```
+java -cp am-tools-all.jar de.saar.coli.amrtagging.formalisms.eds.tools.EvaluateCorpus -c <x.amconll> -o <outdir>
+```
 
 # MRP file format
 The conversion from amconll to MRP will only work properly if the amconll file contains then right information. In particular, that means that the amconll file should be created either by the [decomposition](https://github.com/coli-saar/am-parser/wiki/Converting-individual-formalisms-to-AM-CoNLL#mrp) or by the _MRP_ dev/test data preparation (and then annotated by the parser).
