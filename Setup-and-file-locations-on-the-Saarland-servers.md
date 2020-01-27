@@ -56,7 +56,7 @@ The MRP data is all contained in `/proj/irtg/sempardata/mrp`.
 | --- | --- | --- | --- |
 | DM | - | `/proj/irtg/sempardata/mrp/amconll/DM/train/train.amconll` | |
 | PSD | - | `/proj/irtg/sempardata/mrp/amconll/PSD/train/train.amconll` | |
-| EDS | - | `/proj/irtg/sempardata/mrp/amconll/PSD/train/train.amconll` | |
+| EDS | - | `/proj/irtg/sempardata/mrp/amconll/EDS/train/train.amconll` | |
 | AMR | clean_decomp | `/proj/irtg/sempardata/mrp/amconll/AMR/clean_decomp/train/train.amconll` | data used in submitted version, no extensive WordNet use, no CoreNLP |
 | AMR | after-mrp-wn-stanf | `/proj/irtg/sempardata/mrp/amconll/AMR/after-mrp-wn-stanf/train/train.amconll` | version used in paper, labeled as "improved + WordNet/Stanford" |
 | UCCA | very_first | `/proj/irtg/sempardata/mrp/amconll/UCCA/very_first/train/train.amconll` | submitted version |
