@@ -10,7 +10,7 @@ Convert the EDS training corpus to AM-CoNLL as follows:
 
 ```
 mkdir eds
-java -cp build/libs/am-tools-all.jar de.saar.coli.amrtagging.formalisms.eds.tools.CreateCorpus -c <eds_train.amr.txt> -o ./eds/
+java -cp build/libs/am-tools.jar de.saar.coli.amrtagging.formalisms.eds.tools.CreateCorpus -c <eds_train.amr.txt> -o ./eds/
 ```
 
 Here `<eds_train.amr.txt>` is the EDS training corpus, in AMR format. On the servers, you can find it in `/proj/irtg/amrtagging/SDP/EDS/raw_data/real_train.amr.txt`. The converter will write the AM-CoNLL corpus into `eds/bla.amconll`; you can change the `bla` into something else with the `-p` option. The converter will also print error messages to the console for graphs which can't be decomposed.
@@ -32,16 +32,16 @@ cat *.conllu > ../wsj.conllu
 ```
 Then we need to split into training and development set:
 ```
-java -cp build/libs/am-tools-all.jar de.saar.coli.amrtagging.mrp.tools.SeparateTrainDev --mrp <path_to_data.mrp>
+java -cp build/libs/am-tools.jar de.saar.coli.amrtagging.mrp.tools.SeparateTrainDev --mrp <path_to_data.mrp>
 ```
 Now we can decompose the graphs. This will take a few hours and will produce the file train.amconll and train-supertags.txt:
 ```
-java -Xmx600g -cp build/libs/am-tools-all.jar de.saar.coli.amrtagging.mrp.tools.CreateCorpusParallel --mrp <training_data.mrp> --companion <path_to_companion_data.conllu> -tc <path_to_companion_data.conllu>  --prefix train --outPath <path_where_to_write> --threadTimeout 1800 --threads 50 &> <LOG_FILE.log>
+java -Xmx600g -cp build/libs/am-tools.jar de.saar.coli.amrtagging.mrp.tools.CreateCorpusParallel --mrp <training_data.mrp> --companion <path_to_companion_data.conllu> -tc <path_to_companion_data.conllu>  --prefix train --outPath <path_where_to_write> --threadTimeout 1800 --threads 50 &> <LOG_FILE.log>
 ```
 The `-tc` option supplies the training portion the companion data, which is needed for EDS to train an extremely simple POS tagger (which is needed because it messes with tokenization and splits words).
 If you want to have a decomposition of the dev data (recommended), run this:
 ```
-java -Xmx600g -cp build/libs/am-tools-all.jar de.saar.coli.amrtagging.mrp.tools.CreateCorpusParallel --mrp <dev_data.mrp> --companion <path_to_companion_data.conllu> -tc <path_to_companion_data.conllu> --prefix dev --outPath <path_where_to_write> --threadTimeout 1800 --threads 50 --vocab <path_to_supertags.txt> &> <LOG_FILE.log>
+java -Xmx600g -cp build/libs/am-tools.jar de.saar.coli.amrtagging.mrp.tools.CreateCorpusParallel --mrp <dev_data.mrp> --companion <path_to_companion_data.conllu> -tc <path_to_companion_data.conllu> --prefix dev --outPath <path_where_to_write> --threadTimeout 1800 --threads 50 --vocab <path_to_supertags.txt> &> <LOG_FILE.log>
 ```
 The vocab parameter tells the decomposition what the exact string representation of the supertags should be.
 This data will be referred to as gold-dev.
@@ -49,14 +49,14 @@ This data will be referred to as gold-dev.
 ## EDS
 The process is the same as for DM and PSD, just supply the correct EDS files instead of the DM/PSD file and use the following command for decomposition:
 ```
-java -Xmx600g -cp build/libs/am-tools-all.jar de.saar.coli.amrtagging.mrp.tools.CreateCorpusAlternativeParallel --mrp <training_data.mrp> --companion <path_to_companion_data.conllu> -tc <path_to_companion_data.conllu>  --prefix train --outPath <path_where_to_write> --timeout 1800 --sort &> <LOG_FILE.log>
+java -Xmx600g -cp build/libs/am-tools.jar de.saar.coli.amrtagging.mrp.tools.CreateCorpusAlternativeParallel --mrp <training_data.mrp> --companion <path_to_companion_data.conllu> -tc <path_to_companion_data.conllu>  --prefix train --outPath <path_where_to_write> --timeout 1800 --sort &> <LOG_FILE.log>
 ```
 
 ## AMR
 _(Warning: this pipeline still uses CoreNLP as of 10th of July)_
 After the preprocessing is done, we need to create the amconll file. Currently, this is done as follows:
 ```
-java -cp build/libs/am-tools-all.jar de.saar.coli.amrtagging.formalisms.amr.tools.ToAMConll --corpusPath <nnData> -o <output path>
+java -cp build/libs/am-tools.jar de.saar.coli.amrtagging.formalisms.amr.tools.ToAMConll --corpusPath <nnData> -o <output path>
 ```
 This will create the file `corpus.amconll` in `<output path>`.`<nnData>` is one of the sub-directories of the `nnData` produced by the AMR preprocessing. It should at least contain these files: `sentences.txt, literal.txt, pos.txt, ops.txt, tags.txt, labels.txt`
 
