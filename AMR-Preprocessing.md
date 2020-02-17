@@ -35,7 +35,7 @@ data/output/
 This is all the parser needs to be trained. You should move the contents of `data/output/` to an appropriate place like `data/AMR/2017` in the cloned repository. (Also, you might want to have a look at `configs/data_paths.jsonnet` to see what default locations the parser works with.)
 
 __If you decompose a serious AMR corpus, make sure to give it enough resources and time!__
-In particular, have a look at the variables `threads=` and `memLimit=` in ?`scripts/preprocess-no-baseline.sh`. We used about 50 threads and a memory limit of 600G, then decomposition of the AMR 2017 corpus took about 24 hours.
+In particular, have a look at the variables `threads=` and `memLimit=` in `scripts/preprocess-no-baseline.sh`. We used about 50 threads and a memory limit of 600G, then decomposition of the AMR 2017 corpus took about 24 hours.
 
 
 
