@@ -4,6 +4,9 @@ We assume here that you have already compiled am-tools; see the [am-tools README
 
 # Native file formats
 
+## AMR
+See [here](https://github.com/coli-saar/am-parser/wiki/AMR-Preprocessing).
+
 ## EDS to AM-CoNLL
 Download https://lindat.mff.cuni.cz/repository/xmlui/handle/11234/1-1956. We only need train.amr.gz and test.amr.gz from the eds directory, unpack them. Run `data-preparation/EDS_split_train_dev.py` to split the provided data into training and dev in the usual PTB splitting style.
 Convert the EDS training corpus to AM-CoNLL as follows:
