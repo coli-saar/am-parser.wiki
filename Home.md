@@ -7,5 +7,8 @@ Training the am-parser consists of two steps:
 
 Currently, this process should be well documented for
 - AMR
+- DM
+- PAS
+- PSD
 
 If a description is unclear, please open an issue. We are working on the scripts and descriptions for the other formalisms.
