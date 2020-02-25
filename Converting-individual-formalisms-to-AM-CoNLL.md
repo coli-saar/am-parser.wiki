@@ -7,6 +7,47 @@ We assume here that you have already compiled am-tools; see the [am-tools README
 ## AMR
 See [here](https://github.com/coli-saar/am-parser/wiki/AMR-Preprocessing).
 
+## DM/PAS/PSD
+Obtain the data from the 2015 shared task (DM can be downloaded directly from [here](https://lindat.mff.cuni.cz/repository/xmlui/handle/11234/1-1956).
+
+Create a folder with the following contents (replace `dm` appropriately by `psd` or `pas`):
+```
+.
+├── en.dm.sdp
+└── test
+    ├── en.id.dm.sdp
+    ├── en.id.dm.tt
+    ├── en.ood.dm.sdp
+    └── en.ood.dm.tt
+```
+and call `bash scripts/preprocess_dm.sh -m <dir>` where `<dir>` points to the folder you created.
+Make sure to set the `mem` variable right in the preprocessing script to make use of as much RAM as you can afford (`700G` should do).
+
+Also have a look at the examples in `example/decomposition`. For instance, you can decompose the DM example corpus as follows:
+```
+bash scripts/preprocess_dm.sh -m example/decomposition/dm/
+```
+This will create an `output` directory with the following contents:
+```
+example/decomposition/dm/output/
+├── dev
+│   ├── dev.amconll
+│   └── dev.sdp
+├── gold-dev
+│   └── gold-dev.amconll
+├── preprocessLog.txt
+├── test.id
+│   ├── en.id.dm.sdp
+│   └── test.id.amconll
+├── test.ood
+│   ├── en.ood.dm.sdp
+│   └── test.ood.amconll
+└── train
+    ├── train.amconll
+    └── train-supertags.txt
+```
+This is the data, the AM parser needs, so move its contents to e.g. `data/SemEval/2015/DM/`
+
 ## EDS to AM-CoNLL
 Download https://lindat.mff.cuni.cz/repository/xmlui/handle/11234/1-1956. We only need train.amr.gz and test.amr.gz from the eds directory, unpack them. Run `data-preparation/EDS_split_train_dev.py` to split the provided data into training and dev in the usual PTB splitting style.
 Convert the EDS training corpus to AM-CoNLL as follows:
