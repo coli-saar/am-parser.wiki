@@ -14,6 +14,7 @@ Further create a file `run_conda.sh` with content
 
 #for comet_ml
 export https_proxy="http://www-proxy.uni-saarland.de:3128"
+export LC_ALL=en_US.UTF-8
 ```
 
 Note that the prediction scripts mentioned in the quick guide of the [main readme](https://github.com/coli-saar/am-parser/blob/master/README.md) download large model files (1.5G) as well as the large am-tools jar (.5G). Thus, it is recommended to clone this repository in a /local/your_username/ directory and work there.
