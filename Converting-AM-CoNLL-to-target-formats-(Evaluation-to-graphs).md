@@ -5,13 +5,11 @@ An AM-CoNLL file contains a list of AM dependency trees, including supertag and 
 ## AM-ConLL to AMR
 
 ```
-java -cp am-tools-all.jar de.saar.coli.amrtagging.formalisms.amr.tools.EvaluateCorpus -c <x.amconll> -o <outdir>
-java -cp am-tools-all.jar de.saar.coli.amrtagging.formalisms.amr.tools.Relabel <outdir> <lookupfolder> <wordnet>/3.0/dict
+java -cp am-tools.jar de.saar.coli.amrtagging.formalisms.amr.tools.EvaluateCorpus -c <x.amconll> -o <outdir> --relabel --wn <wordnet>/3.0/dict --lookup <lookupfolder>
 ```
 
-Here `<lookupfolder>` is the directory with name lookup files (e.g. `nameLookup.txt`) that was generated for this version of the AMRBank. The version for LDC2015 is here: https://bitbucket.org/tclup/cleanamrdata2019/src/default/2019rerun/metadata/
+Here `<lookupfolder>` is the directory with name lookup files (e.g. `nameLookup.txt`) that was generated for this version of the AMRBank. On the Saarland servers, the look up data for LDC2015 is in `/proj/irtg/sempardata/ACL2019/AMR/2015/lookup/`, the look up data for LDC2017 is in `/proj/irtg/sempardata/ACL2019/AMR/2017/lookup/`. The wordnet folder can be easily downloaded using the `scripts/setup_AMR.sh`.
 
-The Relabel script actually looks for "metadata" in the `<outdir>`, so maybe use the same path for `lookupfolder` and `outdir`?
 
 ## AM-CoNLL to DM and PAS
 If your target format is *.sdp, run this:
