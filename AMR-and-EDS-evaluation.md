@@ -1,4 +1,4 @@
-An AMR or EDS parser may generate [AM-CoNLL files](https://github.com/coli-saar/am-parser/wiki/AM-CoNLL-file-format). You will first need to convert these to graphs, as described [here](https://github.com/coli-saar/am-parser/wiki/Converting-AM-CoNLL-to-target-formats-(Evaluation-to-graphs).
+An AMR or EDS parser may generate [AM-CoNLL files](https://github.com/coli-saar/am-parser/wiki/AM-CoNLL-file-format). You will first need to convert these to graphs, as described [here](https://github.com/coli-saar/am-parser/wiki/Converting-AM-CoNLL-to-target-formats-(Evaluation-to-graphs)).
 
 What follows is a short description how to evaluate against a gold corpus for EDS and AMR (that's not covered on that page.)
 
@@ -25,7 +25,7 @@ Then you can copy `goldAMR.txt` to `outdir/` and then call `bash scripts/smatch_
 
 ## EDS
 
-EDS can be evaluated with Smatch, but the standard implementation takes rather long. It's recommended to work with [fast_smatch](https://github.com/Oneplus/fast_smatch), which needs to built once:
+EDS can be evaluated with Smatch, but the standard implementation takes rather long. It's recommended to work with [fast_smatch](https://github.com/Oneplus/tamr/tree/master/amr_aligner/smatch), which needs to built once:
 
 ```
 pushd external_eval_tools/fast_smatch
