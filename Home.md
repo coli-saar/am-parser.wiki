@@ -14,7 +14,7 @@ Training the AM parser consists of two steps:
 
 Directly parsing sentences into graphs (with our pretrained models or the one you trained above) is explained in the [main README](https://github.com/coli-saar/am-parser/blob/master/README.md).
 
-Alternatively, you can use some other parser to produce trees in the AM-CoNLL format, e.g. the A* parser in the [am-tools repository](https://github.com/coli-saar/am-tools/). In this case, you will need to [evaluate the AM-CoNLL trees to graphs](https://github.com/coli-saar/am-parser/wiki/Converting-AM-CoNLL-to-target-formats-(Evaluation-to-graphs)) yourself.
+Alternatively, you can use some other parser to produce trees in the AM-CoNLL format, e.g. the A* parser in the [am-tools repository](https://github.com/coli-saar/am-tools/), and just let the am-parser [compute the scores](https://github.com/coli-saar/am-parser/wiki/Computing-scores). In this case, you will need to [evaluate the AM-CoNLL trees to graphs](https://github.com/coli-saar/am-parser/wiki/Converting-AM-CoNLL-to-target-formats-(Evaluation-to-graphs)) yourself.
 
 Smatch-based evaluation for EDS and AMR requires some extra steps, which are described [here](https://github.com/coli-saar/am-parser/wiki/AMR-and-EDS-evaluation).
 
