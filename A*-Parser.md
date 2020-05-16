@@ -9,7 +9,7 @@ The A* parser will compute, for each sentence, the well-typed projective AM depe
 [Follow the instructions on am-tools](https://github.com/coli-saar/am-tools) to build `am-tools.jar`. You can now run the A* parser on your scores file as follows:
 
 ```
-java -cp <am-tools.jar> de.saar.coli.am.astar.Astar -s <scores.zip> -o <outdir> 
+java -cp <am-tools.jar> de.saar.coli.amtools.astar.Astar -s <scores.zip> -o <outdir> 
 ```
 
 This will write an [amconll](https://github.com/coli-saar/am-parser/wiki/AM-CoNLL-file-format) file and a logfile into the directory `<outdir>`.
@@ -27,7 +27,7 @@ First, you can cache certain preprocessing work on the types by passing the comm
 Second, you can pickle the scores file into a serialized scores file using the following command:
 
 ```
-java -cp <am-tools.jar> de.saar.coli.am.astar.io.SerializedScoreReader <scores.zip> <serialized-scores.zip>
+java -cp <am-tools.jar> de.saar.coli.amtools.astar.io.SerializedScoreReader <scores.zip> <serialized-scores.zip>
 ```
 
 This will read the scores file `<scores.zip>` and write it into a file `<serialized-scores.zip>` in a binary form, which is much faster to read for the A* parser than the scores file itself. In order to use the serialized scores file, pass the command-line option `-S <serialized-scores.zip>` instead of `-s <scores.zip>`.
