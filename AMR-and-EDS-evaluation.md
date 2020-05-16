@@ -25,7 +25,7 @@ Then you can copy `goldAMR.txt` to `outdir/` and then call `bash scripts/smatch_
 
 ## EDS
 
-EDS can be evaluated with Smatch, but the standard implementation takes rather long. It's recommended to work with "fast_smatch", which needs to built once:
+EDS can be evaluated with Smatch, but the standard implementation takes rather long. It's recommended to work with [fast_smatch](https://github.com/Oneplus/fast_smatch), which needs to built once:
 
 ```
 pushd external_eval_tools/fast_smatch
@@ -41,3 +41,4 @@ python2 external_eval_tools/edm/eval_edm.py system.edm dev-gold.edm
 python2 external_eval_tools/fast_smatch/fast_smatch.py -f system.amr.txt dev-gold.amr.txt --pr
 ```
 
+Note that fast_smatch only works with Python 2.x, which we assume you have installed and can call with `python2`.
