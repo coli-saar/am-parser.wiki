@@ -1,4 +1,4 @@
-Sometimes, it's useful to have am-parser only compute edge existence, edge label and supertag scores. In particular, those scores can be used for the [A* parser](https://github.com/coli-saar/am-tools/).
+Sometimes, it's useful to have am-parser only compute edge existence, edge label and supertag scores. In particular, those scores can be used for the [A* parser](https://github.com/coli-saar/am-parser/wiki/A*-Parser).
 
 # Computing scores
 
