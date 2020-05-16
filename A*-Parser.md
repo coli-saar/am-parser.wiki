@@ -9,7 +9,7 @@ The A* parser will compute, for each sentence, the well-typed projective AM depe
 [Follow the instructions on am-tools](https://github.com/coli-saar/am-tools) to build `am-tools.jar`. You can now run the A* parser on your scores file as follows:
 
 ```
-java -cp <am-tools.jar> de.saar.coli.irtg.experimental.astar.Astar -s <scores.zip> -o <outdir> 
+java -cp <am-tools.jar> de.saar.coli.astar.Astar -s <scores.zip> -o <outdir> 
 ```
 
 This will write an [amconll](https://github.com/coli-saar/am-parser/wiki/AM-CoNLL-file-format) file and a logfile into the directory `<outdir>`.
