@@ -11,13 +11,14 @@ which will create an output zip file with those scores (computing happens on GPU
 
 # Score format
 A zip file with scores has the following contents:
- - opProbs.txt with edge existence and edge label scores.
+ - opProbs.txt with edge existence and edge label scores. (Op short for operation, since the edges represent AM algebra operations)
  - tagProbs.txt with supertag scores
  - corpus.amconll with the input sentences, the best unlabeled dependency tree according to the model, the best lexical labels and measurements of computation time (computation time of batch divided by batch size).
 
 In opProbs.txt,
 - each line corresponds to a sentence
 - the scores for different edges are tab-separated
+- for one edge, first there are the 0-based indices of the edge in the format [i,j] for an edge from i to j. Its score is given after a '|'; all scores are in log-space. After the edge existence score, the most likely labels and their scores are given, all separated by one whitespace.
 Example: the score `[1,7]|-3.0764 MOD_mod|-0.7181 MOD_s|-0.9475` means that the log probability of an edge existing from 1 to 7 is -3.07 and the log probability that this edge has the label `MOD_mod` is -0.7181, the log probability that this edge has the label `MOD_s` is -0.9475 and so on.
 
 In tagProbs.txt,
