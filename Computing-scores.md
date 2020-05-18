@@ -18,7 +18,7 @@ A zip file with scores has the following contents:
 In opProbs.txt,
 - each line corresponds to a sentence
 - the scores for different edges are tab-separated
-- for one edge, first there are the 0-based indices of the edge in the format [i,j] for an edge from i to j. Its score is given after a '|'; all scores are in log-space. After the edge existence score, the most likely labels and their scores are given, all separated by one whitespace.
+- for one edge, first there are the indices of the edge in the format [i,j] for an edge from i to j. The indices are 1-based with respect to the sentence, but there is a 0 used as an "artificial root", where `ROOT` and `IGNORE` edges attach. The score for the edge existence is given after a '|'; all scores are in log-space. After the edge existence score, the most likely labels and their scores are given, all separated by one whitespace.
 Example: the score `[1,7]|-3.0764 MOD_mod|-0.7181 MOD_s|-0.9475` means that the log probability of an edge existing from 1 to 7 is -3.07 and the log probability that this edge has the label `MOD_mod` is -0.7181, the log probability that this edge has the label `MOD_s` is -0.9475 and so on.
 
 In tagProbs.txt,
