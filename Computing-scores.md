@@ -11,7 +11,7 @@ which will create an output zip file with those scores (computing happens on GPU
 
 # Score format
 A zip file with scores has the following contents:
- - opProbs.txt with edge existence and edge label scores. (Op short for operation, since the edges represent AM algebra operations)
+ - opProbs.txt with edge existence and edge label scores (op short for operation, since the edges represent AM algebra operations).
  - tagProbs.txt with supertag scores
  - corpus.amconll with the input sentences, the best unlabeled dependency tree according to the model, the best lexical labels and measurements of computation time (computation time of batch divided by batch size).
 
