@@ -54,7 +54,7 @@ bash build.sh
 popd
 ```
 
-After evaluating your AM-CoNLL file to EDS graphs, you have to output files, say `system.amr.txt` and `system.edm`. You also have the two gold files `dev-gold.amr.txt` and `dev-gold.edm`. Then execute:
+After [evaluating your AM-CoNLL file to EDS graphs](https://github.com/coli-saar/am-parser/wiki/Converting-AM-CoNLL-to-target-formats-(Evaluation-to-graphs)), you have to output files, say `system.amr.txt` and `system.edm`. You also have the two gold files `dev-gold.amr.txt` and `dev-gold.edm`. Then execute:
 
 ```
 python2 external_eval_tools/edm/eval_edm.py system.edm dev-gold.edm
