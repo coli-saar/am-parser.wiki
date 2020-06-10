@@ -46,26 +46,41 @@ Limitations of the previously described approach:
 - graph fragments are shown in penman notation, which can be hard to read
 - comparison fails if corresponding sentences in the two amconll files have different ids, or no ids at all (e.g. AMR vs SDP ids)
 
-The script `analyzers/compare_amconll.py` can help here. 
+The script `analyzers/compare_amconll.py` (and also `analyzers/compare_amconll_qtgui.py`) can help here. 
 It is not as elaborate as the approach using the MaltEval tool however. 
-**This is work in progress**. Specifically, a GUI might be used in the future instead of Imagemagick. 
 
 Limitations of the this approach:
 - if sentence equality is not determined by id but string equality, not all equivalent sentences might be detected as such due to tokenisation or special character handling differences
 - no f1 score computation
 - no elaborate GUI: No colour-coded diff on the dependency trees, no filter sentences based on several criteria
-- visualization size is fixed and quality is low (hard to read for longer sentences).
+- for long sentences, graph constants might be too small to read (would need some sort of zoom)
+- visualization not possible if `graph_dependency_parser.components.dataset_readers.amconll_tools.AmSentence.to_tex_svg` fails to produce an output for some reason 
 
-You need to have [graphviz](https://graphviz.org/download/), [pdflatex](https://www.latex-project.org/get/) and [Imagemagick](https://imagemagick.org/index.php) installed (similar to the `compare_mrp.py` script).
+You need to have [graphviz](https://graphviz.org/download/), [pdflatex](https://www.latex-project.org/get/), [Inkscape](https://inkscape.org/release/inkscape-0.92/) and 
+[PyQt5](https://pypi.org/project/PyQt5/) (`pip install pyqt5`) installed.
+
 An example command is shown below:
 ```
-./compare_amconll.py --viz ./example_compare_amconll/system_1.amconll ./example_compare_amconll/system_2.amconll
+./compare_amconll.py ./example_compare_amconll/system_1.amconll ./example_compare_amconll/system_2.amconll
 ```
-You can add the `--useid` option if you know the two amconll files have comparable ids (e.g. comparing SDP amconll files). If ids aren't used to determine equality of sentences, then string equality is used.
+You can add the `--useid` option if you know the two amconll files have comparable ids (e.g. comparing SDP amconll files). If ids aren't used to determine equality of sentences, then sentence string equality is used.
 Note that this doesn't work in all cases. A very basic handling of special characters like quotation marks, parenthesis and hypens was introduced for this purpose.
-
-Furthermore there is a `--maxshow INTEGER` option which controls how many sentences are shown before the program terminates. **Only one sentence is shown in the default case** (no `--maxshow` specified).
 Sentences are shown in random order (you can edit the random seed in the script).
+
+The script will first of all compute the intersection of both amconll files, so compute the set of sentences that appear in both files (id-based or sentence string-based, see above).
+A filter (defined by the function `is_interesting`) is then applied on the intersection.
+By default, this filter excludes sentences which are either too short (up to 5 tokens) or too long (15 or more tokens), but feel free to change this.
+
+If there are still sentence left, the sentences are ordered and then a window (GUI) will appear with the following content:
+- top left: current sentence number and total sentences (after filtering)
+- top center: the sentence string 
+- top right: buttons to move to previous or next sentence
+- middle and bottom: AM dependency trees of the current sentence according to the first and second file.
+- On the right hand side, for each of the two images a button will allow you to maximize this image (in a separate window which will block the main window from responding until the single-image view is closed)
+
+*Note*: there is also a variant similar to the `compare_mrp.py` script which can be envoked using `--viz` plus `--nogui` option, then you need [Imagemagick](https://imagemagick.org/index.php) (PyQt is not required then) to be installed.
+In this case, you can add the `--maxshow INTEGER` option which controls how many sentences are shown before the program terminates. *Only one sentence is shown in the default case* (no `--maxshow` specified).
+If you don't want *any* visualization, call the script with `--nogui` and a suitable value for `--maxshow`, then it will just print sentences (sentence string) to stdout.
 
 # Get PDF with graph for specific sentence
 I've found an interesting sentence with MaltEval, how do I get the corresponding graph?
