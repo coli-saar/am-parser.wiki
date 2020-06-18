@@ -6,7 +6,7 @@ For this, see
 
 In order to make sure that the parser finds all your files, check the contents of `configs/data_paths.libsonnet` and `configs/test_evaluators.libsonnet` and `validation_evaluators.libsonnet`.
 
-Further, you need a copy of am-tools.jar in the main directory. You can download it [here](http://www.coli.uni-saarland.de/projects/amparser/am-tools.jar),
+Further, you need a copy of am-tools.jar in the main directory. You can download it [here](http://www.coli.uni-saarland.de/projects/amparser/am-tools.jar).
 
 # Actual Training
 
