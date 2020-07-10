@@ -10,12 +10,12 @@ The columns have the following meanings:
 | 4  | LEMMA | 3 LEMMA |
 | 5  | POS | 4 UPOS |
 | 6  | NER: named entity tag, or O if none | -- |
-| 7  | delexicalized supertag | -- |
-| 8  | lexical label (for relexicalizing the supertag) | -- |
-| 9  | type (not included in delexicalized supertag) | -- |
-| 10 | HEAD (head ID, 0 if no head) | 7 HEAD |
-| 11 | DEPREL (incoming edge label) | 8 DEPREL |
-| 12 | aligned (true or false) | -- |
+| 7  | delexicalized supertag; an s-graph (graph with sources) in ISI-AMR notation, where the label of the node containing lexical information is replaced with `--LEX--` | -- |
+| 8  | lexical label (the lexical label removed from the supertag) | -- |
+| 9  | type; essentially containing source annotations for the supertag (not included in column 7!) | -- |
+| 10 | HEAD (head ID, i.e. where in the sentence the incoming edge comes from; `0` if no head) | 7 HEAD |
+| 11 | DEPREL (incoming edge label; `IGNORE` if no edge) | 8 DEPREL |
+| 12 | aligned (true or false, typically true); whether the fact that edge and graph constant are at this position are to be read as alignment; when false, the edge and graph constant could belong to any word. | -- |
 
 Every line that starts with # is a comment and can be ignored. For some purposes sentences can have additional attributes (like raw untokenized sentence) then we add a line with the format `#[key]:[value]`. For instance:
 
