@@ -1,20 +1,20 @@
 When you want to perform error analysis on AM dependency trees, here are some scripts you can use (all in [`am-parser/analyzers`](https://github.com/coli-saar/am-parser/tree/master/analyzers)) and some further remarks:
 
 # Table of contents:
-1. [**The MaltEval approach**](#1.-the-malteval-approach): `am_comparison_full.sh` and `visualize_am_trees.sh`:  
+1. [**The MaltEval approach**](#1-the-malteval-approach): `am_comparison_full.sh` and `visualize_am_trees.sh`:  
 for comparative or single framework analysis, using the MaltEval tool.   
 *Pro*: F1 score computation and colorized diff, elaborate GUI.  
 *Con*: for comparative case need corpora with matching IDs per sentence, graph constants only in Penman notation.  
-2. [**The own GUI approach**](#2.-the-own-gui-approach): `compare_amconll.py` (`compare_amconll_qtgui.py`):   
+2. [**The own GUI approach**](#2-the-own-gui-approach): `compare_amconll.py` (`compare_amconll_qtgui.py`):   
 for comparative (not single) framework analysis, using PyQt (and Pdflatex, Graphviz and Inkscape for drawing). A *much* more simplistic version using ImageMagick instead of PyQt is also available.  
 *Pro*: don't need matching IDs, graph constants drawn using graphviz.  
 *Con*: no single framework view, not many options (less elaborate GUI compared to MaltEval), no F1 score computation or colorized diff.  
-3. [**One AM dependency tree to LaTeX**](#3.-one-am-dependency-tree-to-latex): `am_dep_to_latex.py`:    
+3. [**One AM dependency tree to LaTeX**](#3-one-am-dependency-tree-to-latex): `am_dep_to_latex.py`:    
 based on the sentence ID, produces the LaTeX and dot files for a specified AM dependency tree.
-4. [**Get PDF with graph for one sentence**](#4.-get-pdf-with-graph-for-one-sentence): step by step description about how to visualize the graph itself (not its AM dependency tree). Prerequisite: appropriate MRP file exists.   
+4. [**Get PDF with graph for one sentence**](#4-get-pdf-with-graph-for-one-sentence): step by step description about how to visualize the graph itself (not its AM dependency tree). Prerequisite: appropriate MRP file exists.   
 See also [Visualizing graphbanks](https://github.com/coli-saar/am-parser/wiki/Visualizing-Graphbanks) for visualizing all graphs in a certain file (not only for MRP files) and the [`compare_mrp.py`](https://github.com/coli-saar/am-parser/blob/master/analyzers/compare_mrp.py) script.  
 *Note* would be useful to evaluate an AM dependency tree stored in an AMCoNLL file to the final graph: maybe have a look at [evaluate the AM-CoNLL trees to graphs](https://github.com/coli-saar/am-parser/wiki/Converting-AM-CoNLL-to-target-formats-(Evaluation-to-graphs)) or [here](https://github.com/coli-saar/am-parser/wiki/Evaluation-of-AM-CoNLL-files-(DM,-PAS,-PSD,-EDS,-AMR)).
-5. [**Internal note: Location on server**](#5.-internal-note:-location-on-server) where to find AMCoNLL files on the coli servers
+5. [**Internal note: Location on server**](#5-internal-note-location-on-server) where to find AMCoNLL files on the coli servers
 
 
 # 1. The MaltEval approach
