@@ -1,13 +1,10 @@
-The am-parser is trained to predict AM dependency trees for sentences. This means that the original training data for a graphbank needs to be converted into a corpus of AM dependency trees. This document describes how to do this for each formalism.
+The am-parser is trained to predict AM dependency trees for sentences. This means that the original training data for a graphbank needs to be converted into a corpus of AM dependency trees (see [AM CoNLL file format](https://github.com/coli-saar/am-parser/wiki/AM-CoNLL-file-format)). This document describes how to do the conversion for each formalism.
 
-We assume here that you have already compiled am-tools; see the [am-tools README](https://github.com/coli-saar/am-tools) for details.
+We assume that you have already compiled am-tools (see the [am-tools README](https://github.com/coli-saar/am-tools) for details).
 
-# Native file formats
+## Native file formats
 
-## AMR
-See [here](https://github.com/coli-saar/am-parser/wiki/AMR-Preprocessing).
-
-## DM/PAS/PSD
+### DM/PAS/PSD
 Obtain the data from the 2015 shared task (DM can be downloaded directly from [here](https://lindat.mff.cuni.cz/repository/xmlui/handle/11234/1-1956).
 
 Create a folder with the following contents (replace `dm` appropriately by `psd` or `pas`):
@@ -48,7 +45,7 @@ example/decomposition/dm/output/
 ```
 This is the data, the AM parser needs, so move its contents to e.g. `data/SemEval/2015/DM/`
 
-## EDS to AM-CoNLL
+### EDS
 Download https://lindat.mff.cuni.cz/repository/xmlui/handle/11234/1-1956. We only need train.amr.gz and test.amr.gz from the eds directory, unpack them. Run `data-preparation/EDS_split_train_dev.py` to split the provided data into training and dev in the usual PTB splitting style.
 Convert the EDS training corpus to AM-CoNLL as follows:
 
@@ -59,7 +56,10 @@ java -cp build/libs/am-tools.jar de.saar.coli.amrtagging.formalisms.eds.tools.Cr
 
 Here `<eds_train.amr.txt>` is the EDS training corpus, in AMR format. On the servers, you can find it in `/proj/irtg/amrtagging/SDP/EDS/raw_data/real_train.amr.txt`. The converter will write the AM-CoNLL corpus into `eds/bla.amconll`; you can change the `bla` into something else with the `-p` option. The converter will also print error messages to the console for graphs which can't be decomposed.
 
-# Drawing dot graphs
+### AMR
+See [AMR-Preprocessing](https://github.com/coli-saar/am-parser/wiki/AMR-Preprocessing).
+
+## Drawing dot graphs
 
 When a CreateCorpus program can't decompose a graph, it will print that graph out in [graphviz](https://www.graphviz.org/) format. You can copy & paste the graph description in a new file (e.g. `x.dot`) and then create a PDF as follows:
 
@@ -67,8 +67,8 @@ When a CreateCorpus program can't decompose a graph, it will print that graph ou
 dot -Tpdf x.dot -o x.pdf
 ```
 
-# MRP
-## DM and PSD
+## MRP
+### DM and PSD
 First, you might need to bundle the companion data:
 ```
 cd companion/dm
@@ -90,13 +90,13 @@ java -Xmx600g -cp build/libs/am-tools.jar de.saar.coli.amrtagging.mrp.tools.Crea
 The vocab parameter tells the decomposition what the exact string representation of the supertags should be.
 This data will be referred to as gold-dev.
 
-## EDS
+### EDS
 The process is the same as for DM and PSD, just supply the correct EDS files instead of the DM/PSD file and use the following command for decomposition:
 ```
 java -Xmx600g -cp build/libs/am-tools.jar de.saar.coli.amrtagging.mrp.tools.CreateCorpusAlternativeParallel --mrp <training_data.mrp> --companion <path_to_companion_data.conllu> -tc <path_to_companion_data.conllu>  --prefix train --outPath <path_where_to_write> --timeout 1800 --sort &> <LOG_FILE.log>
 ```
 
-## AMR
+### AMR
 _(Warning: this pipeline still uses CoreNLP as of 10th of July)_
 After the preprocessing is done, we need to create the amconll file. Currently, this is done as follows:
 ```
