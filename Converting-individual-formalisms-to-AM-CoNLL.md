@@ -5,9 +5,8 @@ We assume that you have already compiled am-tools (see the [am-tools README](htt
 ## Native file formats
 
 ### DM/PAS/PSD
-Obtain the data from the 2015 shared task (DM can be downloaded directly from [here](https://lindat.mff.cuni.cz/repository/xmlui/handle/11234/1-1956).
-
-Create a folder with the following contents (replace `dm` appropriately by `psd` or `pas`):
+* Obtain the data from the 2015 shared task (DM can be downloaded directly from [here](https://lindat.mff.cuni.cz/repository/xmlui/handle/11234/1-1956)).
+* Create a folder `dm`, `psd` or `pas` with the following contents (replace `dm` with `psd` or `pas`, appropriately):
 ```
 .
 ├── en.dm.sdp
@@ -17,14 +16,16 @@ Create a folder with the following contents (replace `dm` appropriately by `psd`
     ├── en.ood.dm.sdp
     └── en.ood.dm.tt
 ```
-and call `bash scripts/preprocess_dm.sh -m <dir>` where `<dir>` points to the folder you created.
+* Call `bash scripts/preprocess_dm.sh -m <dir> -o <output_directory>` where `<dir>` points to the folder you created. If no `<output_directory>` is given, the script will create a directory `output` in `<dir>`.
 Make sure to set the `mem` variable right in the preprocessing script to make use of as much RAM as you can afford (`700G` should do).
+* Move the contents of the `<output_directory>` to e.g. `data/SemEval/2015/DM/`. This is the data, the AM parser needs.
 
-Also have a look at the examples in `example/decomposition`. For instance, you can decompose the DM example corpus as follows:
+#### Example
+In `example/decomposition` you can find several example corpora. For instance, you can decompose the DM example corpus as follows:
 ```
 bash scripts/preprocess_dm.sh -m example/decomposition/dm/
 ```
-This will create an `output` directory with the following contents:
+This will create an `output` directory in `example/decomposition/dm/` with the following contents:
 ```
 example/decomposition/dm/output/
 ├── dev
@@ -43,18 +44,21 @@ example/decomposition/dm/output/
     ├── train.amconll
     └── train-supertags.txt
 ```
-This is the data, the AM parser needs, so move its contents to e.g. `data/SemEval/2015/DM/`
 
 ### EDS
-Download https://lindat.mff.cuni.cz/repository/xmlui/handle/11234/1-1956. We only need train.amr.gz and test.amr.gz from the eds directory, unpack them. Run `data-preparation/EDS_split_train_dev.py` to split the provided data into training and dev in the usual PTB splitting style.
-Convert the EDS training corpus to AM-CoNLL as follows:
+* Download corpus from [here](https://lindat.mff.cuni.cz/repository/xmlui/handle/11234/1-1956). 
+* We only need `train.amr.gz` and `test.amr.gz` from the `eds` directory. Unpack them. 
+* Run `data-preparation/EDS_split_train_dev.py` to split the provided data into training and dev in the usual PTB splitting style.
+* Convert the EDS training corpus to AM-CoNLL as follows:
 
 ```
 mkdir eds
 java -cp build/libs/am-tools.jar de.saar.coli.amrtagging.formalisms.eds.tools.CreateCorpus -c <eds_train.amr.txt> -o ./eds/
 ```
 
-Here `<eds_train.amr.txt>` is the EDS training corpus, in AMR format. On the servers, you can find it in `/proj/irtg/amrtagging/SDP/EDS/raw_data/real_train.amr.txt`. The converter will write the AM-CoNLL corpus into `eds/bla.amconll`; you can change the `bla` into something else with the `-p` option. The converter will also print error messages to the console for graphs which can't be decomposed.
+`<eds_train.amr.txt>` is the EDS training corpus in AMR format. The converter will write the AM-CoNLL corpus into `eds/bla.amconll`; you can change the `bla` into something else with the `-p` option. The converter will print error messages to the console for graphs which can't be decomposed.
+
+**Internal note:** On the Saarland servers, you can find the EDS training corpus in `/proj/irtg/amrtagging/SDP/EDS/raw_data/real_train.amr.txt`.
 
 ### AMR
 See [AMR-Preprocessing](https://github.com/coli-saar/am-parser/wiki/AMR-Preprocessing).
