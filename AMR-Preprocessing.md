@@ -14,6 +14,8 @@ After executing the script you can find all the files parser needs to be trained
 __If you decompose a serious AMR corpus, make sure to give it enough resources and time!__
 In particular, have a look at the variables `threads=` and `memLimit=` in `scripts/preprocess-no-baseline.sh`. We used about 50 threads and a memory limit of 600G, then decomposition of the AMR 2017 corpus took about 24 hours.
 
+Continue with [training](https://github.com/coli-saar/am-parser/wiki/Train-Parser).
+
 #### Example
 You can test the script using the example `amr` corpus in `example/decomposition/amr/`:
 ```
