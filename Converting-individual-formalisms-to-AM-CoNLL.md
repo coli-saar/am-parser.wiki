@@ -19,6 +19,7 @@ We assume that you have already compiled am-tools (see the [am-tools README](htt
 * Call `bash scripts/preprocess_dm.sh -m <dir> -o <output_directory>` where `<dir>` points to the folder you created. If no `<output_directory>` is given, the script will create a directory `output` in `<dir>`.
 Make sure to set the `mem` variable right in the preprocessing script to make use of as much RAM as you can afford (`700G` should do).
 * Move the contents of the `<output_directory>` to e.g. `data/SemEval/2015/DM/`. This is the data, the AM parser needs.
+* Continue with [training](https://github.com/coli-saar/am-parser/wiki/Train-Parser).
 
 #### Example
 In `example/decomposition` you can find several example corpora. For instance, you can decompose the DM example corpus as follows:
@@ -57,6 +58,8 @@ java -cp build/libs/am-tools.jar de.saar.coli.amrtagging.formalisms.eds.tools.Cr
 ```
 
 `<eds_train.amr.txt>` is the EDS training corpus in AMR format. The converter will write the AM-CoNLL corpus into `eds/bla.amconll`; you can change the `bla` into something else with the `-p` option. The converter will print error messages to the console for graphs which can't be decomposed.
+* Move `bla.amconll` to the right directory.
+* Continue with [training](https://github.com/coli-saar/am-parser/wiki/Train-Parser).
 
 **Internal note:** On the Saarland servers, you can find the EDS training corpus in `/proj/irtg/amrtagging/SDP/EDS/raw_data/real_train.amr.txt`.
 
