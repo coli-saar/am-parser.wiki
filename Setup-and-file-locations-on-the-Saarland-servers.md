@@ -47,7 +47,7 @@ The quick guide of the [main readme](https://github.com/coli-saar/am-parser/blob
 * AMR 2017 test set: `/proj/irtg/amrtagging/corpora/abstract_meaning_representation_amr_2.0/data/amrs/split/test/`
 * AMR 2015 test set (note that the current setup uses a model trained on AMR 2017 as well as lookup data from that corpus for postprocessing, so the results on this set are not comparable): `/proj/irtg/amrtagging/cleanAMRData_02-2019/AMRBank/LDC2015E86/test/`
 
-You can find training and dev sets in similar locations, except apparantly a dev set for EDS (there may not be one?).
+You can find training and dev sets in similar locations, except apparantly a dev set for EDS (there may not be one? -- EDIT: use `data_preparation/EDS_split_train_dev.py`).
 
 # MRP shared task file locations
 The MRP data is all contained in `/proj/irtg/sempardata/mrp`. 
