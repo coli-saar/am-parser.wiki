@@ -20,4 +20,4 @@ If you want to use comet, also add these options (before the `&>`):
 ```
 --comet <'your API key here'> --project <name of project in comet>
 ```
-**Internal note:** If you are training the model on the Saarland server `<your cuda device>` should be `0`, `1` or `2`.
+**Internal note:** If you are training the model on the Saarland server use the `nvidia-smi` command to get an overview over the available GPUs. Choose one of the GPUs as `<your cuda device>`.
