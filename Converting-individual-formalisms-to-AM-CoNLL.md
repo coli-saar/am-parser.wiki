@@ -2,9 +2,11 @@ The am-parser is trained to predict AM dependency trees for sentences. This mean
 
 We assume that you have already compiled am-tools (see the [am-tools README](https://github.com/coli-saar/am-tools) for details).
 
-The examples on this page use small example corpora which can be found in `example/decomposition`.
+The examples on this page use small example corpora, located in `example/decomposition`. They can be used to test the pipeline.
 
 ## Native file formats
+
+**Internal note:** For information on where to find the corpora on the Saarland servers, look [here](https://github.com/coli-saar/am-parser/wiki/Setup-and-file-locations-on-the-Saarland-servers) You can find the EDS training corpus in `/proj/irtg/amrtagging/SDP/EDS/raw_data/real_train.amr.txt`.
 
 ### DM/PAS/PSD
 * Obtain the data from the 2015 shared task (DM can be downloaded directly from [here](https://lindat.mff.cuni.cz/repository/xmlui/handle/11234/1-1956)).
@@ -62,8 +64,6 @@ java -cp build/libs/am-tools.jar de.saar.coli.amrtagging.formalisms.eds.tools.Cr
 `<eds_train.amr.txt>` is the EDS training corpus in AMR format. The converter will write the AM-CoNLL corpus into `eds/bla.amconll`; you can change the `bla` into something else with the `-p` option. The converter will print error messages to the console for graphs which can't be decomposed.
 * Move `bla.amconll` to the right directory.
 * Continue with [training](https://github.com/coli-saar/am-parser/wiki/Training-the-Parser).
-
-**Internal note:** On the Saarland servers, you can find the EDS training corpus in `/proj/irtg/amrtagging/SDP/EDS/raw_data/real_train.amr.txt`.
 
 ### AMR
 * Obtain the corpus. For this pipeline, it has to be in the following format:
