@@ -8,7 +8,7 @@ A characteristic feature of the AM parser is that it learns to parse sentences i
 
 Training the AM parser consists of two steps:
 1. [Preprocessing and decomposition](https://github.com/coli-saar/am-parser/wiki/Converting-individual-formalisms-to-AM-CoNLL): convert the graphbank to AM dependency trees
-2. [Training the neural network](https://github.com/coli-saar/am-parser/wiki/Train-Parser) to predict AM dependency trees
+2. [Training the neural network](https://github.com/coli-saar/am-parser/wiki/Training-the-Parser) to predict AM dependency trees
 
 ## Running the AM parser
 
