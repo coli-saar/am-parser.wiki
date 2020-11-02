@@ -2,6 +2,8 @@ The am-parser is trained to predict AM dependency trees for sentences. This mean
 
 We assume that you have already compiled am-tools (see the [am-tools README](https://github.com/coli-saar/am-tools) for details).
 
+The examples on this page use small example corpora which can be found in `example/decomposition`.
+
 ## Native file formats
 
 ### DM/PAS/PSD
@@ -64,7 +66,47 @@ java -cp build/libs/am-tools.jar de.saar.coli.amrtagging.formalisms.eds.tools.Cr
 **Internal note:** On the Saarland servers, you can find the EDS training corpus in `/proj/irtg/amrtagging/SDP/EDS/raw_data/real_train.amr.txt`.
 
 ### AMR
-See [AMR-Preprocessing](https://github.com/coli-saar/am-parser/wiki/AMR-Preprocessing).
+* Obtain the corpus. For this pipeline, it has to be in the following format:
+`<dir name>/corpus/training/`, `<dir name>/corpus/dev/`, `<dir name>/corpus/test/`.
+There can be multiple files per directory and their names have no impact on the process. The script will create a directory `<dir_name>/data/`.
+
+* Preprocess an AMR corpus by executing:
+
+```
+time bash scripts/preprocess-no-baseline.sh -m <dir name>
+```
+
+__If you decompose a serious AMR corpus, make sure to give it enough resources and time!__
+In particular, have a look at the variables `threads=` and `memLimit=` in `scripts/preprocess-no-baseline.sh`. We used about 50 threads and a memory limit of 600G, then decomposition of the AMR 2017 corpus took about 24 hours.
+
+* After executing the script you can find all the files parser needs to be trained in `<dir_name>/data/output/`. 
+* Move the contents of this directory to an appropriate place like `data/AMR/2017` in the cloned repository.
+* Continue with [training](https://github.com/coli-saar/am-parser/wiki/Train-Parser).
+
+#### Example
+You can test the script using the example `amr` corpus in `example/decomposition/amr/`:
+```
+time bash scripts/preprocess-no-baseline.sh -m example/decomposition/amr/
+```
+This may take a minute and will produce the following files in particular:
+```
+example/decomposition/amr/data/output/
+├── dev
+│   ├── dev.amconll
+│   └── goldAMR.txt
+├── gold-dev
+│   └── gold-dev.amconll
+├── lookup
+│   ├── nameLookup.txt
+│   ├── nameTypeLookup.txt
+│   ├── wikiLookup.txt
+│   └── words2labelsLookup.txt
+├── test
+│   ├── goldAMR.txt
+│   └── test.amconll
+└── train
+    └── train.amconll
+```
 
 ## Drawing dot graphs
 
@@ -112,3 +154,22 @@ java -cp build/libs/am-tools.jar de.saar.coli.amrtagging.formalisms.amr.tools.To
 This will create the file `corpus.amconll` in `<output path>`.`<nnData>` is one of the sub-directories of the `nnData` produced by the AMR preprocessing. It should at least contain these files: `sentences.txt, literal.txt, pos.txt, ops.txt, tags.txt, labels.txt`
 
 If you don't need NE tags and it's too slow, you can comment out 3 or 4 lines in ToAMConll.java that are responsible for that (starting with `List<String> nerTags = stanfSent.nerTags();`)
+
+### MRP companion data for AMR
+
+The [MRP 2019 shared task](http://mrp.nlpl.eu/) bundles each corpus (including AMR) with companion data, which contains the tokenized, POS tagged, and lemmatized strings. You can use the companion data in preprocessing as follows:
+
+* make the companion data available in a directory called "companion" which is a sister of "corpus";
+* use the script `mrp-preprocess.sh` instead of `preprocess-no-baseline.sh`.
+
+That is, the directory structure should be as follows:
+
+```
+.
+├── mini
+│   └── corpus
+│   └── companion
+│       └── training.conllu
+│       └── dev.conllu
+│       └── test.conllu
+```
