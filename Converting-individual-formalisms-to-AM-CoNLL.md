@@ -108,9 +108,9 @@ example/decomposition/amr/data/output/
     └── train.amconll
 ```
 
-## Drawing dot graphs
+## Debugging
 
-When a CreateCorpus program can't decompose a graph, it will print that graph out in [graphviz](https://www.graphviz.org/) format. You can copy & paste the graph description in a new file (e.g. `x.dot`) and then create a PDF as follows:
+The `CreateCorpus` scritps have a `--debug` option. If activated, when a CreateCorpus program can't decompose a graph, it will print information about the alignments of that sentence. Further, it will print that graph out in [graphviz](https://www.graphviz.org/) format. You can copy & paste the graph description in a new file (e.g. `x.dot`) and then create a PDF as follows:
 
 ```
 dot -Tpdf x.dot -o x.pdf
