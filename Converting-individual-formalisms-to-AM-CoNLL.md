@@ -4,6 +4,8 @@ We assume that you have already compiled am-tools (see the [am-tools README](htt
 
 The examples on this page use small example corpora, located in `example/decomposition`. They can be used to test the pipeline.
 
+**Internal note:** If you are working on the Saarland servers you can also skip preprocessing and get the preprocessed train and dev sets from [these locations](https://github.com/coli-saar/am-parser/wiki/Setup-and-file-locations-on-the-Saarland-servers#preprocessed-corpora).
+
 ## Native file formats
 
 **Internal note:** For information on where to find the corpora on the Saarland servers, look [here](https://github.com/coli-saar/am-parser/wiki/Setup-and-file-locations-on-the-Saarland-servers#raw-corpora).
