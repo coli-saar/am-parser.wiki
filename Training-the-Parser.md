@@ -2,6 +2,8 @@ This page describes how to train the AM parser and assumes that we have
 * [converted the necessary corpora to AM CoNLL](https://github.com/coli-saar/am-parser/wiki/Converting-individual-formalisms-to-AM-CoNLL) and moved them to the right directory.
 * [prepared dev and test data](https://github.com/coli-saar/am-parser/wiki/Preparing-dev-and-test-data). (This will become obsolete.)
 
+**Internal note:** If you are working on the Saarland servers you can get the preprocessed train and dev sets from [these locations](https://github.com/coli-saar/am-parser/wiki/Setup-and-file-locations-on-the-Saarland-servers#preprocessed-corpora).
+
 Further, you need a copy of am-tools.jar in the main directory. You can download it [here](http://www.coli.uni-saarland.de/projects/amparser/am-tools.jar).
 
 ## Actual Training
