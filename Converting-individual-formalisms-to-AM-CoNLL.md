@@ -6,7 +6,7 @@ The examples on this page use small example corpora, located in `example/decompo
 
 ## Native file formats
 
-**Internal note:** For information on where to find the corpora on the Saarland servers, look [here](https://github.com/coli-saar/am-parser/wiki/Setup-and-file-locations-on-the-Saarland-servers) You can find the EDS training corpus in `/proj/irtg/amrtagging/SDP/EDS/raw_data/real_train.amr.txt`.
+**Internal note:** For information on where to find the corpora on the Saarland servers, look [here](https://github.com/coli-saar/am-parser/wiki/Setup-and-file-locations-on-the-Saarland-servers).
 
 ### DM/PAS/PSD
 * Obtain the data from the 2015 shared task (DM can be downloaded directly from [here](https://lindat.mff.cuni.cz/repository/xmlui/handle/11234/1-1956)).
@@ -20,6 +20,7 @@ The examples on this page use small example corpora, located in `example/decompo
     ├── en.ood.dm.sdp
     └── en.ood.dm.tt
 ```
+* Split `en.dm.sdp` into training and dev set using the [Splitter](https://github.com/semantic-dependency-parsing/toolkit/blob/master/src/main/java/se/liu/ida/nlp/sdp/toolkit/tools/Splitter.java) from the [semantic-dependency-parsing toolkit](https://github.com/semantic-dependency-parsing/toolkit).
 * Call `bash scripts/preprocess_dm.sh -m <dir> -o <output_directory>` where `<dir>` points to the folder you created. If no `<output_directory>` is given, the script will create a directory `output` in `<dir>`.
 Make sure to set the `mem` variable right in the preprocessing script to make use of as much RAM as you can afford (`700G` should do).
 * Move the contents of the `<output_directory>` to e.g. `data/SemEval/2015/DM/`. This is the data, the AM parser needs.
