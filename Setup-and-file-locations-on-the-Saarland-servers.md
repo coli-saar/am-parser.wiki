@@ -67,8 +67,8 @@ To execute [preprocessing](https://github.com/coli-saar/am-parser/wiki/Convertin
 | PAS | `/proj/irtg/sempardata/sdp/2015/` |
 | PSD | `/proj/irtg/sempardata/sdp/2015/` |
 | EDS | `/proj/irtg/amrtagging/SDP/EDS/raw_data/` |
-| AMR 2017 | tbd |
-| AMR 2015 | tbd |
+| AMR 2017 | `/proj/corpora/abstract_meaning_representation_amr_2.0_LDC2017T10/abstract_meaning_representation_amr_2.0/data/amrs/split/` |
+| AMR 2015 | `/proj/irtg/amrtagging/cleanAMRData_02-2019/AMRBank/LDC2015E86` |
 
 ### Preprocessed corpora
 
