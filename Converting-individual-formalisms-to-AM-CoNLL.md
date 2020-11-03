@@ -6,7 +6,7 @@ The examples on this page use small example corpora, located in `example/decompo
 
 ## Native file formats
 
-**Internal note:** For information on where to find the corpora on the Saarland servers, look [here](https://github.com/coli-saar/am-parser/wiki/Setup-and-file-locations-on-the-Saarland-servers).
+**Internal note:** For information on where to find the corpora on the Saarland servers, look [here](https://github.com/coli-saar/am-parser/wiki/Setup-and-file-locations-on-the-Saarland-servers#raw-corpora).
 
 ### DM/PAS/PSD
 * Obtain the data from the 2015 shared task (DM can be downloaded directly from [here](https://lindat.mff.cuni.cz/repository/xmlui/handle/11234/1-1956)).
