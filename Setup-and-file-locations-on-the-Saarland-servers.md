@@ -54,11 +54,25 @@ The quick guide of the [main readme](https://github.com/coli-saar/am-parser/blob
 | AMR 2017 | test set | `/proj/irtg/amrtagging/corpora/abstract_meaning_representation_amr_2.0/data/amrs/split/test/` |
 | AMR 2015 | test set\* | `/proj/irtg/amrtagging/cleanAMRData_02-2019/AMRBank/LDC2015E86/test/` |
 
-\*note that the current setup uses a model trained on AMR 2017 as well as lookup data from that corpus for postprocessing, so the results on this set are not comparable
+<sup>\*note that the current setup uses a model trained on AMR 2017 as well as lookup data from that corpus for postprocessing, so the results on this set are not comparable</sup>
 
 You can find training and dev sets in similar locations, except apparantly a dev set for EDS (there may not be one? -- EDIT: use `data_preparation/EDS_split_train_dev.py`).
 
-# MRP shared task file locations
+### Raw corpora
+To execute [preprocessing](https://github.com/coli-saar/am-parser/wiki/Converting-individual-formalisms-to-AM-CoNLL) you need the original corpora. These files exist on the saarland servers, you may need to be a member of the `irtg` group to access them. The file locations are:
+
+| Formalism | Path |
+| --- | --- |
+| DM | `/proj/irtg/sempardata/sdp/2015/` |
+| PAS | `/proj/irtg/sempardata/sdp/2015/` |
+| PSD | `/proj/irtg/sempardata/sdp/2015/` |
+| EDS | `/proj/irtg/amrtagging/SDP/EDS/raw_data/` |
+| AMR 2017 | tbd |
+| AMR 2015 | tbd |
+
+### Preprocessed corpora
+
+## MRP shared task file locations
 The MRP data is all contained in `/proj/irtg/sempardata/mrp`. 
 
 * the subdirectory `LDC2019E45` contains the original data as distributed by the organizers, the companion data and a few preprocessed files, see the `README.txt` in `LDC2019E45`.
