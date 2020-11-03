@@ -59,7 +59,7 @@ The quick guide of the [main readme](https://github.com/coli-saar/am-parser/blob
 You can find training and dev sets in similar locations, except apparantly a dev set for EDS (there may not be one? -- EDIT: use `data_preparation/EDS_split_train_dev.py`).
 
 ### Raw corpora
-To execute [preprocessing](https://github.com/coli-saar/am-parser/wiki/Converting-individual-formalisms-to-AM-CoNLL) you need the original corpora. These files exist on the saarland servers, you may need to be a member of the `irtg` group to access them. The file locations are:
+To execute [preprocessing](https://github.com/coli-saar/am-parser/wiki/Converting-individual-formalisms-to-AM-CoNLL) you need the original corpora. These files exist on the Saarland servers, you may need to be a member of the `irtg` group to access them. The file locations are:
 
 | Formalism | Path |
 | --- | --- |
@@ -71,6 +71,16 @@ To execute [preprocessing](https://github.com/coli-saar/am-parser/wiki/Convertin
 | AMR 2015 | `/proj/irtg/amrtagging/cleanAMRData_02-2019/AMRBank/LDC2015E86` |
 
 ### Preprocessed corpora
+If you just want to [train](https://github.com/coli-saar/am-parser/wiki/Training-the-Parser) a new model and want to skip preprocessing, you can find the preprocessed train and dev sets on the Saarland servers. You may need to be a member of the `irtg` group to access them. The `train.amconll` and `dev.amconll` files of each formalism can be found in the `train` and `dev` directories of the following locations:
+
+| Formalism | Path |
+| --- | --- |
+| DM | `/proj/irtg/sempardata/ACL2019/SemEval/2015/DM/` |
+| PAS | `/proj/irtg/sempardata/ACL2019/SemEval/2015/PAS/` |
+| PSD | `/proj/irtg/sempardata/ACL2019/SemEval/2015/PSD/` |
+| EDS | `/proj/irtg/sempardata/ACL2019/EDS/` |
+| AMR 2017 | `/proj/irtg/sempardata/ACL2019/AMR/2017/` |
+| AMR 2015 | `/proj/irtg/sempardata/ACL2019/AMR/2015/` |
 
 ## MRP shared task file locations
 The MRP data is all contained in `/proj/irtg/sempardata/mrp`. 
