@@ -20,7 +20,7 @@ The examples on this page use small example corpora, located in `example/decompo
     ├── en.ood.dm.sdp
     └── en.ood.dm.tt
 ```
-* Split `en.dm.sdp` into training and dev set using the [Splitter](https://github.com/semantic-dependency-parsing/toolkit/blob/master/src/main/java/se/liu/ida/nlp/sdp/toolkit/tools/Splitter.java) from the [semantic-dependency-parsing toolkit](https://github.com/semantic-dependency-parsing/toolkit).
+* Split `en.dm.sdp` into training (`train.dm.sdp`) and dev set (`dev.dm.sdp`) using the [Splitter](https://github.com/semantic-dependency-parsing/toolkit/blob/master/src/main/java/se/liu/ida/nlp/sdp/toolkit/tools/Splitter.java) from the [semantic-dependency-parsing toolkit](https://github.com/semantic-dependency-parsing/toolkit).
 * Call `bash scripts/preprocess_dm.sh -m <dir> -o <output_directory>` where `<dir>` points to the folder you created. If no `<output_directory>` is given, the script will create a directory `output` in `<dir>`.
 Make sure to set the `mem` variable right in the preprocessing script to make use of as much RAM as you can afford (`700G` should do).
 * Move the contents of the `<output_directory>` to e.g. `data/SemEval/2015/DM/`. This is the data, the AM parser needs.
