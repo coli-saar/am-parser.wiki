@@ -10,7 +10,7 @@ Further, you need a copy of am-tools.jar in the main directory. You can download
 
 * Pick your graphbank.
 
-* In order to make sure that the parser finds all your files, check the contents of `configs/data_paths.libsonnet` and `configs/test_evaluators.libsonnet` and `validation_evaluators.libsonnet`.
+* In order to make sure that the parser finds all your files, check the contents of `configs/data_paths.libsonnet`, `configs/eval_commands.libsonnet`, `configs/test_evaluators.libsonnet` and `configs/validation_evaluators.libsonnet`.
 
 * Pick a config file. You can find config files for all the formalisms in `jsonnets/single/bert/`. Adapt the config file to your needs (for instance, should it evaluate on test set after training, yes or no?).
 
