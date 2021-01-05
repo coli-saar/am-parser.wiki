@@ -12,9 +12,9 @@ Training the AM parser consists of two steps:
 
 ## Running the AM parser
 
-Directly parsing sentences into graphs (with our pretrained models or the one you trained above) is explained in the [main README](https://github.com/coli-saar/am-parser/blob/master/README.md).
+You can use our [pretrained models](https://github.com/coli-saar/am-parser/wiki/Pretrained-models) to directly parse sentences into graphs (this is also explained in the [main README](https://github.com/coli-saar/am-parser/blob/master/README.md)).
 
-Alternatively, you can use some other parser to produce trees in the AM-CoNLL format, e.g. [the A* parser](https://github.com/coli-saar/am-parser/wiki/A*-Parser), and just let the am-parser [compute the scores](https://github.com/coli-saar/am-parser/wiki/Computing-scores). In this case, you will need to [evaluate the AM-CoNLL trees to graphs](https://github.com/coli-saar/am-parser/wiki/Converting-AM-CoNLL-to-target-formats-(Evaluation-to-graphs)) yourself.
+Alternatively, you can use some other parser to produce trees in the AM-CoNLL format, e.g. [the A* parser](https://github.com/coli-saar/am-parser/wiki/A*-Parser), and just let the am-parser [compute the scores](https://github.com/coli-saar/am-parser/wiki/Computing-scores). In this case, you will need to [convert the AM-CoNLL trees to graphs](https://github.com/coli-saar/am-parser/wiki/Converting-AM-CoNLL-to-target-formats-(Evaluation-to-graphs)) yourself.
 
 Evaluation on graphs or AM dependency trees is described [here](https://github.com/coli-saar/am-parser/wiki/Evaluation-of-AM-CoNLL-files-(DM,-PAS,-PSD,-EDS,-AMR)).
 
