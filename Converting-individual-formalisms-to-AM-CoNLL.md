@@ -12,7 +12,7 @@ The examples on this page use small example corpora, located in `example/decompo
 
 ### DM/PAS/PSD
 * Obtain the data from the 2015 shared task (DM can be downloaded directly from [here](https://lindat.mff.cuni.cz/repository/xmlui/handle/11234/1-1956)).
-* Create a folder `dm`, `psd` or `pas` with the following contents (replace `dm` with `psd` or `pas`, appropriately):
+* Create a folder `dm`, `psd` or `pas` with the following contents (replace `dm` with `psd` or `pas`, accordingly):
 ```
 .
 ├── en.dm.sdp
