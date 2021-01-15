@@ -12,13 +12,13 @@ The AM parser consists of four steps:
 1. [Preprocessing and decomposition](https://github.com/coli-saar/am-parser/wiki/Converting-individual-formalisms-to-AM-CoNLL): convert the graphbank to AM dependency trees
 2. [Training the neural network](https://github.com/coli-saar/am-parser/wiki/Training-the-Parser) to predict AM dependency trees
 3. Use the model to parse the test data.
-4. Evaluation on graphs or AM dependency trees is described [here](https://github.com/coli-saar/am-parser/wiki/Evaluation-of-AM-CoNLL-files-(DM,-PAS,-PSD,-EDS,-AMR)).
+4. Evaluation on graphs or AM dependency trees is described [here](https://github.com/coli-saar/am-parser/wiki/Evaluation-and-converting-AM-CoNLL-to-target-formats-(DM,-PAS,-PSD,-EDS,-AMR,-MRP)).
 
 ## Other ways of running the AM parser
 
 You can use our [pretrained models](https://github.com/coli-saar/am-parser/wiki/Pretrained-models) to directly parse sentences into graphs (this is also explained in the [main README](https://github.com/coli-saar/am-parser/blob/master/README.md)).
 
-Alternatively, you can just let the am-parser [compute the scores](https://github.com/coli-saar/am-parser/wiki/Computing-scores), and use some other parser to produce trees in the AM-CoNLL format, e.g. [the A* parser](https://github.com/coli-saar/am-parser/wiki/A*-Parser). In this case, you will need to [evaluate the AM-CoNLL files](https://github.com/coli-saar/am-parser/wiki/Evaluation-of-AM-CoNLL-files-(DM,-PAS,-PSD,-EDS,-AMR)) yourself.
+Alternatively, you can just let the am-parser [compute the scores](https://github.com/coli-saar/am-parser/wiki/Computing-scores), and use some other parser to produce trees in the AM-CoNLL format, e.g. [the A* parser](https://github.com/coli-saar/am-parser/wiki/A*-Parser). In this case, you will need to [evaluate the AM-CoNLL files](https://github.com/coli-saar/am-parser/wiki/Evaluation-and-converting-AM-CoNLL-to-target-formats-(DM,-PAS,-PSD,-EDS,-AMR,-MRP)) yourself.
 
 ## Utilities
 
