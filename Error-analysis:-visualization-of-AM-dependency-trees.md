@@ -85,7 +85,7 @@ Limitations of this approach:
 - visualization not possible if `graph_dependency_parser.components.dataset_readers.amconll_tools.AmSentence.to_tex_svg` fails to produce an output for some reason 
 
 You need to have [graphviz](https://graphviz.org/download/), [pdflatex](https://www.latex-project.org/get/), [Inkscape](https://inkscape.org/release/inkscape-0.92/), command line `cat` and `tr` tools and 
-[PyQt5](https://pypi.org/project/PyQt5/) (`pip install pyqt5`) installed.  All, except for the last requirements are due to the `to_tex_svg` function call.
+[PyQt5](https://pypi.org/project/PyQt5/) (`pip install pyqt5`) installed.  All, except for the last requirements are due to the `to_tex_svg` function call. (If you don't already have the parser itself running, you may also need `penman`, `allennlp`, `tqdm`, `cython`, and `https://github.com/andersjo/dependency_decoding` which you can pip install with `pip install git+https://github.com/andersjo/dependency_decoding`.)
 
 An example command is shown below:
 ```
