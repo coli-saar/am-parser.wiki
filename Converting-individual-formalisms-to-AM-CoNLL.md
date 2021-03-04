@@ -88,7 +88,7 @@ These can be set through the `-m` and `-t` options. We used about 50 threads and
 * Move the contents of the output directory to an appropriate place like `data/AMR/2017` in the cloned repository.
 * Continue with [training](https://github.com/coli-saar/am-parser/wiki/Train-Parser).
 
-### AMR test set
+#### AMR test set
 
 In case you only want to preprocess the AMR test set, you can use the script `scripts/preprocess_AMR_test.sh`. You can follow the same steps as above, but call
 ```
