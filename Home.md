@@ -11,7 +11,7 @@ A characteristic feature of the AM parser is that it learns to parse sentences i
 The AM parser consists of four steps:
 1. [Preprocessing and decomposition](https://github.com/coli-saar/am-parser/wiki/Converting-individual-formalisms-to-AM-CoNLL): convert the graphbank to AM dependency trees
 2. [Training the neural network](https://github.com/coli-saar/am-parser/wiki/Training-the-Parser) to predict AM dependency trees
-3. Use the model to parse and evaluate the test data.
+3. Use the model to [parse and evaluate the test data](https://github.com/coli-saar/am-parser/wiki/Prediction-and-evaluation-on-test-data).
 
 ## Other ways of running the AM parser
 
