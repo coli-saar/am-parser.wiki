@@ -23,15 +23,17 @@ The examples on this page use small example corpora, located in `example/decompo
     └── en.ood.dm.tt
 ```
 * Split `en.dm.sdp` into training (`train.dm.sdp`) and dev set (`dev.dm.sdp`) using the [Splitter](https://github.com/semantic-dependency-parsing/toolkit/blob/master/src/main/java/se/liu/ida/nlp/sdp/toolkit/tools/Splitter.java) from the [semantic-dependency-parsing toolkit](https://github.com/semantic-dependency-parsing/toolkit).
-* Call `bash scripts/preprocess_dm.sh -m <dir> -o <output_directory>` where `<dir>` points to the folder you created. If no `<output_directory>` is given, the script will create a directory `output` in `<dir>`.
-Make sure to set the `mem` variable right in the preprocessing script to make use of as much RAM as you can afford (`700G` should do).
+* Call 
+```bash scripts/preprocess_dm.sh -d <dir> -m <ram> -o <output_directory>```
+ where `<dir>` points to the folder you created. If no `<output_directory>` is given, the script will create a directory `output` in `<dir>`.
+Make sure to set the `-m` variable right to make use of as much RAM as you can afford (`700G` should do). If `-m` is not given it's default value is 3G.
 * Move the contents of the `<output_directory>` to e.g. `data/SemEval/2015/DM/`. This is the data, the AM parser needs.
 * Continue with [training](https://github.com/coli-saar/am-parser/wiki/Training-the-Parser).
 
 #### Example
 In `example/decomposition` you can find several example corpora. For instance, you can decompose the DM example corpus as follows:
 ```
-bash scripts/preprocess_dm.sh -m example/decomposition/dm/
+bash scripts/preprocess_dm.sh -d example/decomposition/dm/
 ```
 This will create an `output` directory in `example/decomposition/dm/` with the following contents:
 ```
@@ -76,20 +78,19 @@ There can be multiple files per directory and their names have no impact on the 
 * Preprocess an AMR corpus by executing:
 
 ```
-time bash scripts/preprocess-no-baseline.sh -m <dir name>
+time bash scripts/preprocess_amr.sh -d <dir name> -m <ram> -t <threads> -o <output_directory>
 ```
-
+If no output directory is given, you can find all the files parser needs to be trained in `<dir_name>/data/output/`.
 __If you decompose a serious AMR corpus, make sure to give it enough resources and time!__
-In particular, have a look at the variables `threads=` and `memLimit=` in `scripts/preprocess-no-baseline.sh`. We used about 50 threads and a memory limit of 600G, then decomposition of the AMR 2017 corpus took about 24 hours.
-
-* After executing the script you can find all the files parser needs to be trained in `<dir_name>/data/output/`. 
-* Move the contents of this directory to an appropriate place like `data/AMR/2017` in the cloned repository.
+These can be set through the `-m` and `-t` options. We used about 50 threads and a memory limit of 600G, then decomposition of the AMR 2017 corpus took about 24 hours. Default values for `-m` and `-t` are 6G and 1.
+ 
+* Move the contents of the output directory to an appropriate place like `data/AMR/2017` in the cloned repository.
 * Continue with [training](https://github.com/coli-saar/am-parser/wiki/Train-Parser).
 
 #### Example
 You can test the script using the example `amr` corpus in `example/decomposition/amr/`:
 ```
-time bash scripts/preprocess-no-baseline.sh -m example/decomposition/amr/
+time bash scripts/preprocess_amr.sh -d example/decomposition/amr/
 ```
 This may take a minute and will produce the following files in particular:
 ```
