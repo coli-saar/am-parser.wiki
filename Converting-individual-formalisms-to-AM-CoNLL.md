@@ -81,11 +81,20 @@ There can be multiple files per directory and their names have no impact on the 
 time bash scripts/preprocess_amr.sh -d <dir name> -m <ram> -t <threads> -o <output_directory>
 ```
 If no output directory is given, you can find all the files parser needs to be trained in `<dir_name>/data/output/`.
+
 __If you decompose a serious AMR corpus, make sure to give it enough resources and time!__
 These can be set through the `-m` and `-t` options. We used about 50 threads and a memory limit of 600G, then decomposition of the AMR 2017 corpus took about 24 hours. Default values for `-m` and `-t` are 6G and 1.
  
 * Move the contents of the output directory to an appropriate place like `data/AMR/2017` in the cloned repository.
 * Continue with [training](https://github.com/coli-saar/am-parser/wiki/Train-Parser).
+
+### AMR test set
+
+In case you only want to preprocess the AMR test set, you can use the script `scripts/preprocess_AMR_test.sh`. You can follow the same steps as above, but call
+```
+time bash scripts/preprocess_AMR_test.sh -d <dir name> -m <ram> -t <threads> -o <output_directory>
+```
+instead.
 
 #### Example
 You can test the script using the example `amr` corpus in `example/decomposition/amr/`:
