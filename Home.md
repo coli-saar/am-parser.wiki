@@ -24,3 +24,7 @@ Alternatively, you can just let the am-parser [compute the scores](https://githu
 * There are multiple options to [**visualize** AM dependency trees](https://github.com/coli-saar/am-parser/wiki/Error-analysis:-visualization-of-AM-dependency-trees) (by sentence or for the whole corpus) for further error analysis.
 * You can [**visualize** graphbanks](https://github.com/coli-saar/am-parser/wiki/Visualizing-Graphbanks), creating a pdf file for every graph in the graph bank.
 * [UCCA preprocessing](https://github.com/coli-saar/am-parser/wiki/UCCA-preprocessing)
+
+## Third Party Packages
+
+An overview of the third party packages we used can be found [here](https://github.com/coli-saar/am-parser/wiki/Third-Party-Packages).
