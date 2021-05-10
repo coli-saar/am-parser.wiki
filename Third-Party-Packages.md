@@ -1,0 +1,16 @@
+In this project, we use the following third party packages in accordance with their respective licenses:
+
+| Name | Published under | Link to package |
+| --- | --- | --- |
+| allennlp | Apache License Version 2.0 | [https://allennlp.org/](https://allennlp.org/) <br /> [https://github.com/allenai/allennlp](https://github.com/allenai/allennlp) |
+| conllu | MIT License | [https://github.com/EmilStenstrom/conllu/](https://github.com/EmilStenstrom/conllu/) |
+| cupy | MIT License | [https://cupy.dev/](https://cupy.dev/) <br /> [https://github.com/cupy/cupy](https://github.com/cupy/cupy) |
+| dependency_decoding | GNU General Public License v3.0 | [https://github.com/andersjo/dependency_decoding](https://github.com/andersjo/dependency_decoding) |
+| nltk | Apache License Version 2.0 | [https://www.nltk.org/](https://www.nltk.org/) |
+| numpy | BSD 3-Clause "New" or "Revised" License | [https://numpy.org/](https://numpy.org/) |
+| overrides | Apache License Version 2.0 | [https://github.com/mkorpela/overrides](https://github.com/mkorpela/overrides) |
+| PyQt5 | GNU General Public License v3.0 | [https://www.riverbankcomputing.com/software/pyqt/](https://www.riverbankcomputing.com/software/pyqt/) |
+| pytorch | BSD-style license | [https://pytorch.org/](https://pytorch.org/) |
+| smatch | MIT License | https://github.com/snowblink14/smatch |
+| spaCy | MIT License | [https://spacy.io/](https://spacy.io/) <br /> [https://github.com/explosion/spaCy](https://github.com/explosion/spaCy) |
+| tqdm | Mozilla Public License v. 2.0 | [https://github.com/tqdm/tqdm](https://github.com/tqdm/tqdm) |
