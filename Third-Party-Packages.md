@@ -3,9 +3,13 @@ In this project, we use the following third party packages in accordance with th
 | Name | Published under | Link to package |
 | --- | --- | --- |
 | allennlp | Apache License Version 2.0 | [https://allennlp.org/](https://allennlp.org/) <br /> [https://github.com/allenai/allennlp](https://github.com/allenai/allennlp) |
+| amrlib | MIT License | [https://github.com/bjascob/amrlib](https://github.com/bjascob/amrlib) |
+| comet-ml | Proprietary License | [https://www.comet.ml](https://www.comet.ml) |
 | conllu | MIT License | [https://github.com/EmilStenstrom/conllu/](https://github.com/EmilStenstrom/conllu/) |
 | cupy | MIT License | [https://cupy.dev/](https://cupy.dev/) <br /> [https://github.com/cupy/cupy](https://github.com/cupy/cupy) |
 | dependency_decoding | GNU General Public License v3.0 | [https://github.com/andersjo/dependency_decoding](https://github.com/andersjo/dependency_decoding) |
+| future | MIT License | [https://python-future.org/](https://python-future.org/) |
+| jsonnet | Apache License Version 2.0 | [https://jsonnet.org/](https://jsonnet.org/) |
 | nltk | Apache License Version 2.0 | [https://www.nltk.org/](https://www.nltk.org/) |
 | numpy | BSD 3-Clause "New" or "Revised" License | [https://numpy.org/](https://numpy.org/) |
 | overrides | Apache License Version 2.0 | [https://github.com/mkorpela/overrides](https://github.com/mkorpela/overrides) |
