@@ -7,6 +7,7 @@ In this project, we use the following third party packages in accordance with th
 | comet-ml | Proprietary License | [https://www.comet.ml](https://www.comet.ml) |
 | conllu | MIT License | [https://github.com/EmilStenstrom/conllu/](https://github.com/EmilStenstrom/conllu/) |
 | cupy | MIT License | [https://cupy.dev/](https://cupy.dev/) <br /> [https://github.com/cupy/cupy](https://github.com/cupy/cupy) |
+| Cython | Apache Software License | [https://cython.org/](https://cython.org/) |
 | dependency_decoding | GNU General Public License v3.0 | [https://github.com/andersjo/dependency_decoding](https://github.com/andersjo/dependency_decoding) |
 | future | MIT License | [https://python-future.org/](https://python-future.org/) |
 | jsonnet | Apache License Version 2.0 | [https://jsonnet.org/](https://jsonnet.org/) |
