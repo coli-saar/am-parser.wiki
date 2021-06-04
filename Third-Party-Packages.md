@@ -19,3 +19,9 @@ In this project, we use the following third party packages in accordance with th
 | smatch | MIT License | https://github.com/snowblink14/smatch |
 | spaCy | MIT License | [https://spacy.io/](https://spacy.io/) <br /> [https://github.com/explosion/spaCy](https://github.com/explosion/spaCy) |
 | tqdm | Mozilla Public License v. 2.0 | [https://github.com/tqdm/tqdm](https://github.com/tqdm/tqdm) |
+
+The following packages are only used in branches other than Master:
+
+| Name | Published under | Link to package | Used in |
+| --- | --- | --- | --- |
+| pyjnius | MIT License | [https://pyjnius.readthedocs.io/en/stable/](https://pyjnius.readthedocs.io/en/stable/) <br /> [https://github.com/kivy/pyjnius/tree/master](https://github.com/kivy/pyjnius/tree/master) | ``unsupervised2020``, ``cogs_unsupervised``, ... |
