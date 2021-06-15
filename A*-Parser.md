@@ -14,7 +14,7 @@ java -cp <am-tools.jar> de.saar.coli.amtools.astar.Astar -s <scores.zip> -o <out
 
 This will write an [amconll](https://github.com/coli-saar/am-parser/wiki/AM-CoNLL-file-format) file and a logfile into the directory `<outdir>`.
 
-You can configure the outside heuristic used by the A* parser with the command-line argument `--outside-estimator <heuristic_name>`. The heuristic names are mapped to [classes in the heuristics package](https://github.com/coli-saar/am-tools/tree/master/src/main/java/de/saar/coli/irtg/experimental/astar/heuristics) in the `OUTSIDE_ESTIMATORS` field of the [main A* class](https://github.com/coli-saar/am-tools/blob/master/src/main/java/de/saar/coli/irtg/experimental/astar/Astar.java). So, for instance, you could use `--outside-estimator ignore_aware`.
+You can configure the outside heuristic used by the A* parser with the command-line argument `--outside-estimator <heuristic_name>`. The heuristic names are mapped to [classes in the heuristics package](https://github.com/coli-saar/am-tools/tree/master/src/main/java/de/saar/coli/amtools/astar/heuristics) in the `OUTSIDE_ESTIMATORS` field of the [main A* class](https://github.com/coli-saar/am-tools/blob/master/src/main/java/de/saar/coli/amtools/astar/Astar.java). So, for instance, you could use `--outside-estimator ignore_aware`.
 
 Further useful command-line options are `--threads <N>`, which parallelizes parsing over `N` threads, and `--statistics <statistics.csv>`, which writes some runtime statistics to the CSV file `<statistics.csv>`.
 
