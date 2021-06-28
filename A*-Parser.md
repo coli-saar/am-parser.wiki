@@ -18,6 +18,17 @@ You can configure the outside heuristic used by the A* parser with the command-l
 
 Further useful command-line options are `--threads <N>`, which parallelizes parsing over `N` threads, and `--statistics <statistics.csv>`, which writes some runtime statistics to the CSV file `<statistics.csv>`.
 
+**On heuristics**.  
+For more details on the heuristics we refer to [Lindemann et al. (2020 @EMNLP)](https://www.aclweb.org/anthology/2020.emnlp-main.323/). The heuristics are described in [section 4 on page 4](https://www.aclweb.org/anthology/2020.emnlp-main.323.pdf#page=4) and evaluation is presented in [section 6.1 on page 8](https://www.aclweb.org/anthology/2020.emnlp-main.323.pdf#page=8) with the relevant table on the following page.
+Here is how the paper to connects to the code:
+- The `TrivialOutsideEstimator()` (`--outside-estimator trivial`) is the first heuristic described in the paper (section 4.1, named "trivial"): this heuristic is assigning 0 to all items. Although this is an admissible heuristic, it is not a very useful one in practice.
+- The `SupertagOnlyOutsideEstimator()` (`--outside-estimator supertagonly`) is described at the end of section 4.1, but not evaluated. The cost is estimated as the sum of the lowest-cost supertag for each token outside of the span of the item.
+- The `StaticOutsideEstimator` (`--outside-estimator static`) is called "edge-based heuristic" at the beginning of section 4.2. Additionally to using the lowest-cost supertags like the `supertagonly` heuristic, it also incorporates the sum of the lowest-cost incoming dependency edge (this includes 'root' and 'ignore' edges) for each token outside of the span of the item. 
+- The `RootAndIgnoreAwareStaticEstimator` (`--outside-estimator ignore_aware`) is called "ignore-aware outside heuristic" at the end of section 4.2 and adds the following constraints on top of the "static" heuristic: (1) There can only be one root (2) 'ignore' edges and the $\bot$ supertag always appear together.
+- the `root_aware` heuristic (`RootAwareStaticEstimator`) is not described in the paper.
+
+The current (June 2021) default heuristic used is the "static" one (see [Line 460 in Astar.java](https://github.com/coli-saar/am-tools/blob/7c701abd02839af1bd37bb653cca6975c69b7a0b/src/main/java/de/saar/coli/amtools/astar/Astar.java#L460)).
+
 ## Speeding up the computation
 
 If you are going to parse with the same scores file multiple times, you can drastically reduce startup time of the parser in the following two ways.
