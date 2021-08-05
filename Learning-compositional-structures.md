@@ -12,8 +12,8 @@ sudo ln -s /usr/lib/jvm/java-11-openjdk-amd64/lib/server /usr/lib/jvm/java-11-op
 
 # Running the code (on supported graphbanks)
 
-(To come)
+(Coming in October 2021)
 
 # Extending the code to new graphbanks
 
-(To come)
+(Coming in October 2021)
