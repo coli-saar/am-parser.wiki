@@ -10,10 +10,11 @@ sudo mkdir -p /usr/lib/jvm/java-11-openjdk-amd64/jre/lib/amd64/
 sudo ln -s /usr/lib/jvm/java-11-openjdk-amd64/lib/server /usr/lib/jvm/java-11-openjdk-amd64/jre/lib/amd64/server
 ```
 
-# Running the code (on supported graphbanks)
-
-(Coming in November 2021)
 
 # Extending the code to new graphbanks
 
-(Coming in November 2021)
+(Coming in February 2022)
+
+# Running the code (on supported graphbanks)
+
+(Coming in February 2022)
