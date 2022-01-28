@@ -110,4 +110,6 @@ All folders for a graphbank have a specific structure:
 In the case of UCCA, there is also another folder that contains the output from the preprocessing (in python) that is used as input to the decomposition.
 
 
+## Files used in Papers
 
+* Groschwitz et al. 2018: Original files are now at `/local/jonasg/amrtagging/` on `falken-3`. @jgroschwitz also has a local backup copy.
