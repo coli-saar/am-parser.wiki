@@ -15,7 +15,7 @@ The AM parser consists of four steps:
 
 ## Applying the AM parser to new graphbanks and new graph formalisms
 
-If you want to use the AM parser on a new graph formalism (beyond the ones supported [here](https://github.com/coli-saar/am-parser/wiki/Converting-individual-formalisms-to-AM-CoNLL), we recommend that you use our unsupervised training regiment that learns AM dependency trees from sentence-graph pairs. It makes it easy to use our compositional, interpretable parser on novel graphbanks! You can find a guide [here](https://github.com/coli-saar/am-parser/wiki/Learning-compositional-structures).
+If you want to use the AM parser on a new graph formalism (beyond the ones supported [here](https://github.com/coli-saar/am-parser/wiki/Converting-individual-formalisms-to-AM-CoNLL)), we recommend that you use our unsupervised training regiment that learns AM dependency trees from sentence-graph pairs. It makes it easy to use our compositional, interpretable parser on novel graphbanks! You can find a guide [here](https://github.com/coli-saar/am-parser/wiki/Learning-compositional-structures).
 
 ## Other ways of running the AM parser
 
