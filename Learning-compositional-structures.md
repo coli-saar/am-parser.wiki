@@ -11,10 +11,25 @@ sudo ln -s /usr/lib/jvm/java-11-openjdk-amd64/lib/server /usr/lib/jvm/java-11-op
 ```
 
 
-# Extending the code to new graphbanks
+# Extending the code to new graph formalisms
 
-(Coming in February 2022)
+## Code overview
+As mentioned above, this code lives in the branches `unsupervised2020` of [am-parser](https://github.com/coli-saar/am-parser) and `new_decomposition` of [am-tools](https://github.com/coli-saar/am-tools). To make the parser work for a new graph formalism, you will need to extend both codebases. The code in `am-tools` is written in Java and acts as the interface between the AM dependency trees and the graphbank. The code in `am-parser` (written in Python) defines the neural parser that predicts the AM dependency trees; it is largely graph-formalism agnostic and you will only need to modify the JSON-configuration files. Overall, you will need to implement the following:
 
-# Running the code (on supported graphbanks)
+1. A dataset reader for your graphbank
+2. An edge attachment heuristic (called **blob heuristic** in the paper) -- this is usually quite straightforward
+3. A dataset writer for your graphbank (to put outputs in the original format again)
+4. A configuration file for your graph formalism
+5. A configuration file for your experiment
+
+These steps are detailed in the following.
+
+## Obligatory implementation steps
+
+### 1. Dataset reader
+
+(under construction)
+
+# Running the code
 
 (Coming in February 2022)
