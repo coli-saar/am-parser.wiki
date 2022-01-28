@@ -13,6 +13,10 @@ The AM parser consists of four steps:
 2. [Training the neural network](https://github.com/coli-saar/am-parser/wiki/Training-the-Parser) to predict AM dependency trees
 3. Use the model to [parse and evaluate the test data](https://github.com/coli-saar/am-parser/wiki/Prediction-and-evaluation-on-test-data).
 
+## Applying the AM parser to new graphbanks and new graph formalisms
+
+If you want to use the AM parser on a new graph formalism (beyond the ones supported [here](https://github.com/coli-saar/am-parser/wiki/Converting-individual-formalisms-to-AM-CoNLL), we recommend that you use our unsupervised training regiment that learns AM dependency trees from sentence-graph pairs. It makes it easy to use our compositional, interpretable parser on novel graphbanks! You can find a guide [here](https://github.com/coli-saar/am-parser/wiki/Learning-compositional-structures).
+
 ## Other ways of running the AM parser
 
 You can use our [pretrained models](https://github.com/coli-saar/am-parser/wiki/Pretrained-models) to directly parse sentences into graphs (this is also explained in the [main README](https://github.com/coli-saar/am-parser/blob/master/README.md)).
