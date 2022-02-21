@@ -84,7 +84,7 @@ Overall, your function `readCorpus` might look something like this:
 
     @Overrides
     public abstract List<MRInstance> readCorpus(String filePath) throws IOException {
-        corpus = someFunctionYouWriteToReadYourCorpus(filePath);
+        YourCorpus corpus = someFunctionToReadYourCorpus(filePath);
         List<MRInstance> returnedCorpus = new ArrayList();
         for (YourInstance instance : corpus) {
             List<String> tokenizedSentence = someFunction(instance);
