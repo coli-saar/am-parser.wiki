@@ -123,8 +123,11 @@ While these heuristics take some linguistic expertise and familiarity with the g
         }
     }
 
+Once you have an `EdgeAttachmentHeuristic` class set up, implement `getEdgeHeuristic` in your extension of `GraphbankDecompositionToolset` to return an instance of your heuristic.
 
+### 3. Dataset writer: Class `EvaluationToolset`
 
+Create a class that extends `de.saar.coli.amtools.evaluation.toolsets.EvaluationToolset`, preferrably in the same package. You will want to override one function, namely `writeCorpus`. It is essentially the inverse of `readCorpus` from Step 1, in that it takes a list of `MRInstance` objects and writes that corpus to a file, in your preferred format. The idea is that most graphbanks come with their own evaluation tool; you will need to write the corpus (this will be the corpus of system predictions at evaluation time) in a format such that it can serve as input to whichever evaluation tool you are using. There is a default implementation of `writeCorpus` that writes each graph into a line in AMR penman format (with an empty line between each graph); this mostly serves testing purposes so that you can look at the output without having to implement this function first.
 
 # Running the code
 
