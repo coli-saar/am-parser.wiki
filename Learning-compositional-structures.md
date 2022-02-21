@@ -99,7 +99,32 @@ Overall, your function `readCorpus` might look something like this:
 In practice of course you may not have your own `YourCorpus` and `YourInstance` classes, but instead e.g. read the corpus file line by line and build the MRInstance objects along the way.
 
 
-(under construction)
+### 2. Edge heuristics: Classes `EdgeAttachmentHeuristic` and `GraphbankDecompositionToolset`
+
+This part is about deciding into which graph constant each edge should go, i.e. which edges and nodes should go together. For example, in the AMR `(s / sleep-01 :ARG0 (c / cat))`, the `ARG0` edge should be "attached" to the `sleep-01` node, to obtain one constant consisting of the `sleep-01` node and the `ARG0` edge, and one constant consisting of just the `cat` node. See also the discussion of _blobs_ in [Section 4.1 in the paper](https://arxiv.org/pdf/2106.04398.pdf#page=3) (the normalization of edge directions however is only a presentational tool for the paper and not in the code).
+
+To implement an edge heuristic in the code, create a new class that extends `de.saar.coli.amtools.decomposition.formalisms.EdgeAttachmentHeuristic`. You need to implement one function called `isOutbound` that takes a `GraphEdge` object as input and should return true if you want the edge to attach to its origin node and should return false if you want the edge to attach to its target node. Via the `GraphEdge` object you have access to the edge label as well as the edge's origin and target node, so you can take those into account when making the attachment decision.
+
+In general, an edge between a head and an argument should attach to the head. An edge between a head and a modifier should attach to the modifier. This creates graph constants (supertags) that generalize well. For example in the AMR `(s / sleep-01 :ARG0 (c / cat :mod (l / little)))` for _The little cat sleeps", the `ARG0` edge between the head `sleep-01` and the argument `cat` should attach at the head, which is the edge's origin; that is, `isOutbound` should return `true` here. The `mod` edge between the head `cat` and the modifier `little` should attach to the modifier, which is the edge's target; that is, `isOutbound` should return false. For more examples, see the **Grouping** paragraph in [Section 4.1 of our 2019 paper](https://aclanthology.org/P19-1450.pdf#page=3).
+
+While these heuristics take some linguistic expertise and familiarity with the graphbank, the resulting code is often only a few lines long. For example, complete heuristics for AMR could look like this:
+
+    public class AMREdgeHeuristics extends EdgeAttachmentHeuristic {
+        public static final String[] OUTBOUND_EDGEPREFIXES = new String[]{"ARG", "op", "snt", "poss", "consist", "domain", "UNKOUT"};
+    
+        @Override
+        public boolean isOutbound(GraphEdge edge) {
+            for (String pref : OUTBOUND_EDGEPREFIXES) {
+                if (edge.getLabel().matches(pref+"[0-9]*")) {
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
+
+
+
 
 # Running the code
 
