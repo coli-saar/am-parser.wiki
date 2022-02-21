@@ -26,7 +26,36 @@ These steps are detailed in the following.
 
 ## Obligatory implementation steps
 
-### 1. Dataset reader
+### 1. Dataset reader: Class `GraphbankDecompositionToolset`
+In `am-tools`, create a new class that extends `de.saar.coli.amtools.decomposition.formalisms.toolsets.GraphbankDecompositionToolset`, preferably in the same package (that will make things a bit more convenient below). It has two abstract functions that need to be implemented; we implement `readCorpus` here and `getEdgeHeuristics` in Step 2. The `readCorpus` function takes as input a filepath to a corpus and returns a list of `MRInstance` objects. So in this function you will need to read in your corpus and convert every graph-sentence pair into an `MRInstance`. How to read in the corpus will of course depend on your dataset, so this documentation only describes how to build an `MRInstance` object.
+
+An `MRInstance` object (MR for _meaning representation_) represents an aligned sentence-graph pair. The constructor of an `MRInstance` takes three arguments: an `SGraph` graph, a sentence as a list of strings (this is just your tokenized sentence) and a list of `Alignment` objects.
+
+* `SGraph`: Create a new, empty `SGraph` with the default constructor
+
+        SGraph g = new SGraph();  
+    Each node in the graph has a _node name_ and a _node label_; both of type `String`. The node name is a unique identifier of the node in the graph and has no actual meaning; it is a purely technical construct. The node label is the actual label in the graph and carries meaning. Think of node name and node label as the `c` and the `cat`, respectively, in the AMR `(c / cat)`. You can add a node with the `addNode` function:
+
+        GraphNode catNode = g.addNode("c", "cat");
+    The node names must be unique in the graph; when you add a second node of the same name, it overwrites the first.
+
+    You can add an edge with the `addEdge` function that takes two `GraphNode` objects (the node where the edge originates from, and the node that it points to) as well as a `String` label. The following example builds the AMR `(s / sleep-01 :ARG0 (c / cat))` (_The cat sleeps_):
+
+        SGraph g = new SGraph();
+        GraphNode catNode = g.addNode("c", "cat");
+        GraphNode sleepNode = g.addNode("s", "sleep-01");
+        GraphEdge edge = g.addEdge(sleepNode, catNode, "ARG0");
+    Every graph also needs to have a node marked as the root. The root should, linguistically speaking, be the head of the sentence. Typically this is the main predicate; this is closely related to the [notion of a root in AMR](https://github.com/amrisi/amr-guidelines/blob/master/amr.md#focus). The code handles root with the general notion of _source names_, using the specific source name "root". You add a root with the `addSource` function, which takes a source name and a node name as arguments, to add the source name to the given node. Concretely, in the above example `sleep-01` should be the root; finish the example with the line
+
+        g.addSource("root", "s");
+
+* `Alignment`
+
+
+
+
+
+
 
 (under construction)
 
