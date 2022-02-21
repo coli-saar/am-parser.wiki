@@ -49,10 +49,35 @@ An `MRInstance` object (MR for _meaning representation_) represents an aligned s
 
         g.addSource("root", "s");
 
-* `Alignment`
+* `Alignment`: The `Alignment` class is a flexible class to align graph nodes to tokens in the sentence. In the context of this parser, an `Alignment` object specifies that a set of nodes (identified via their node names) and a token in the sentence (identified via its 0-based index in the sentence) are aligned. It also specifies a _lexical node_ that is lexically related to the token. Take for example the sentence _a baker_ and its corresponding AMR `(p / person :ARG0-of (b / bake-01))`. Here both nodes should be aligned to _baker_ (which has index 1 in the sentence), and `bake-01` is the lexical label. So for this sentence we would have a single `Alignment` object in the list, which specifies the set of node names `{p, b}`, the index `1` and the lexical node name `b`. Edges are not part of alignments in this paradigm, they will be taken care of below.
 
+    To obtain valid training data for the parser, the following conditions must be met:
+    * Each node in the graph must be part of exactly one `Alignment`.
+    * The nodes in one `Alignment` must form a connected subgraph. (There are also complex but typically rare constraints on alignments with multiple nodes based on the edge structure of the graph. If you run into problems with too many invalid alignments please get in touch with us).
+    * Every `Alignment` must have exactly one lexical node.
+    * Every token can be part of at most one `Alignment` (but a token may be unaligned if there is no corresponding node in the graph).
 
+    In this context, we recommend the use of the following two constructors in practice:
 
+        Alignment(Set<String> nodes, int index, String lexicalNode)
+        Alignment(String nn, int index)
+
+    The second is convenient when the alignment contains only a single node; it uses a singleton set containing just that node as its node set and automatically uses this same node as the lexical node.
+
+    For example, in the above sentence _a baker_, one would create the following alignment:
+
+        List<Alignment> allAlignmentsInTheSentence = new ArrayList<>();
+        Set<String> nodeNames = new HashSet<>();
+        nodeNames.add("p");
+        nodeNames.add("b");
+        allAlignmentsInTheSentence.add(new Alignment(nodeNames, 1, "b"));
+
+    In the sentence _The cat sleeps_ from further above, one would create the following alignments:
+
+        List<Alignment> allAlignmentsInTheSentence = new ArrayList<>();
+        allAlignmentsInTheSentence.add(new Alignment("c", 1));
+        allAlignmentsInTheSentence.add(new Alignment("s", 2));
+   
 
 
 
