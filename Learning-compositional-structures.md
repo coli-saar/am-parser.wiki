@@ -22,7 +22,7 @@ As mentioned above, this code lives in the branches `unsupervised2020` of [am-pa
 4. A configuration file for your graph formalism
 5. A configuration file for your experiment
 
-These steps are detailed in the following.
+Steps 1 and 2 are used for creating the training/dev/test data, and steps 3-5 are used during training of the neural parser and evaluation. The steps are detailed in the following.
 
 ## Obligatory implementation steps
 
@@ -56,6 +56,8 @@ An `MRInstance` object (MR for _meaning representation_) represents an aligned s
     * The nodes in one `Alignment` must form a connected subgraph. (There are also complex but typically rare constraints on alignments with multiple nodes based on the edge structure of the graph. If you run into problems with too many invalid alignments please get in touch with us).
     * Every `Alignment` must have exactly one lexical node.
     * Every token can be part of at most one `Alignment` (but a token may be unaligned if there is no corresponding node in the graph).
+
+    If one of these conditions is not met for an `MRInstance`, it will be skipped when creating the training data.
 
     In this context, we recommend the use of the following two constructors in practice:
 
