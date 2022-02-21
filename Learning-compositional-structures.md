@@ -78,8 +78,23 @@ An `MRInstance` object (MR for _meaning representation_) represents an aligned s
         allAlignmentsInTheSentence.add(new Alignment("c", 1));
         allAlignmentsInTheSentence.add(new Alignment("s", 2));
    
+Overall, your function `readCorpus` might look something like this:
 
+    @Overrides
+    public abstract List<MRInstance> readCorpus(String filePath) throws IOException {
+        corpus = someFunctionYouWriteToReadYourCorpus(filePath);
+        List<MRInstance> returnedCorpus = new ArrayList();
+        for (YourInstance instance : corpus) {
+            List<String> tokenizedSentence = someFunction(instance);
+            SGraph graph = anotherFunction(instance);
+            List<Alignment> allAlignmentsInTheSentence = yetAnotherFunction(instance);
+            MRInstance mrInstance = new MRInstance(tokenizedSentence, graph, allAlignmentsInTheSentence);
+            returnedCorpus.add(mrInstance);
+        }
+        return returnedCorpus;
+    }
 
+In practice of course you may not have your own `YourCorpus` and `YourInstance` classes, but instead e.g. read the corpus file line by line and build the MRInstance objects along the way.
 
 
 (under construction)
