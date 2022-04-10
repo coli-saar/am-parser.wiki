@@ -51,7 +51,7 @@ The quick guide of the [main readme](https://github.com/coli-saar/am-parser/blob
 | PSD | in-domain test set | `/proj/irtg/sempardata/ACL2019/SemEval/2015/PSD/test.id/en.id.psd.sdp` |
 | PSD | out-of-domain test set | `/proj/irtg/sempardata/ACL2019/SemEval/2015/PSD/test.ood/en.ood.psd.sdp` |
 | EDS | test set | `/proj/irtg/sempardata/ACL2019/EDS/original_data/test.amr` |
-| AMR 2017 | test set | `/proj/irtg/amrtagging/corpora/abstract_meaning_representation_amr_2.0/data/amrs/split/test/` |
+| AMR 2017 | test set | `/proj/irtg/amrtagging/amrtagging/corpora/abstract_meaning_representation_amr_2.0/data/amrs/split/test/` |
 | AMR 2015 | test set\* | `/proj/irtg/amrtagging/cleanAMRData_02-2019/AMRBank/LDC2015E86/test/` |
 
 <sup>\*note that the current setup uses a model trained on AMR 2017 as well as lookup data from that corpus for postprocessing, so the results on this set are not comparable</sup>
