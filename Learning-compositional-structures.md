@@ -129,6 +129,21 @@ Once you have an `EdgeAttachmentHeuristic` class set up, implement `getEdgeHeuri
 
 Create a class that extends `de.saar.coli.amtools.evaluation.toolsets.EvaluationToolset`, preferrably in the same package. You will want to override one function, namely `writeCorpus`. It is essentially the inverse of `readCorpus` from Step 1, in that it takes a list of `MRInstance` objects and writes that corpus to a file, in your preferred format. The idea is that most graphbanks come with their own evaluation tool; you will need to write the corpus (this will be the corpus of system predictions at evaluation time) in a format such that it can serve as input to whichever evaluation tool you are using. There is a default implementation of `writeCorpus` that writes each graph into a line in AMR penman format (with an empty line between each graph); this mostly serves testing purposes so that you can look at the output without having to implement this function first.
 
+### 4. Config file for graph formalism
+
+Template [here](https://github.com/coli-saar/am-parser/blob/unsupervised2020/jsonnets/unsupervised2020/formalisms/template.libsonnet).
+
+### 5. Config file for experiment
+
+Template [here](https://github.com/coli-saar/am-parser/blob/unsupervised2020/jsonnets/unsupervised2020/experiments/template.jsonnet).
+
 # Running the code
 
-(Coming in February 2022)
+## Decomposition
+
+* Run `de.saar.coli.amtools.decomposition.SourceAutomataCLI` to obtain training and dev automata zip files.
+* Creating dev and test evaluation input: to come.
+
+## Neural training
+
+* Follow instructions [here](https://github.com/coli-saar/am-parser/wiki/Training-the-Parser), using the experiment config file from step 5 above.
