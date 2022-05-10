@@ -165,10 +165,15 @@ java -cp build/libs/am-tools.jar de.saar.coli.amtools.decomposition.CreateEvalua
 Follow the instructions [here](https://github.com/coli-saar/am-parser/wiki/Training-the-Parser), using the experiment config file from step 5 above.
 
 More specifically, step by step:
+
 i) Make sure the system requirements at the top of the page are satisfied, and that you are in the main directory of the `unsupervised2020` branch of am-parser.
+
 ii) Choose and/or create configuration files for your model, graph formalism and experiment. See steps 4 and 5 above. Examples and templates can be found in the `models`, `formalisms` and `experiments` folders respectively of https://github.com/coli-saar/am-parser/tree/unsupervised2020/jsonnets/unsupervised2020.
+
 iii) Make sure your experiment config file links to the model and formalism config files, as well as the train and dev zip files created by `SourceAutomataCLI` in Step (I), the dev (and optionally test) input amconll files created by `CreateEvaluationInput` in Step (I), and the dev (and optionally test) gold files of your dataset.
+
 iv) Train the parser (more options are described [here](https://github.com/coli-saar/am-parser/wiki/Training-the-Parser)):
 ```
 python -u train.py <experiment config file> -s <where to save the model>  -f --file-friendly-logging  -o ' {"trainer" : {"cuda_device" :  <your cuda device>  } }'
 ```
+
