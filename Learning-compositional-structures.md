@@ -153,7 +153,7 @@ which is equivalent to (wrt the `-dt` option)
 ```
 java -cp build/libs/am-tools.jar de.saar.coli.amtools.decomposition.SourceAutomataCLI -t examples/decomposition_input/mini.dm.sdp -d examples/decomposition_input/mini.dm.sdp -o examples/decomposition_input/dm_out/ -dt de.saar.coli.amtools.decomposition.formalisms.toolsets.DMDecompositionToolset -s 2 -f
 ```
-and compare the runtime and output with and without the -f option.
+and compare the runtime and output with and without the -f option (look at the [amconll](https://github.com/coli-saar/am-parser/wiki/AM-CoNLL-file-format) file within the zip).
 
 * Creating dev and test evaluation input: to come.
 
