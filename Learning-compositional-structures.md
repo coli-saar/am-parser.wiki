@@ -153,10 +153,22 @@ which is equivalent to (wrt the `-dt` option)
 ```
 java -cp build/libs/am-tools.jar de.saar.coli.amtools.decomposition.SourceAutomataCLI -t examples/decomposition_input/mini.dm.sdp -d examples/decomposition_input/mini.dm.sdp -o examples/decomposition_input/dm_out/ -dt de.saar.coli.amtools.decomposition.formalisms.toolsets.DMDecompositionToolset -s 2 -f
 ```
-and compare the runtime and output with and without the -f option (look at the [amconll](https://github.com/coli-saar/am-parser/wiki/AM-CoNLL-file-format) file within the zip).
+and compare the runtime and output with and without the -f option (look at the [amconll](https://github.com/coli-saar/am-parser/wiki/AM-CoNLL-file-format) file within the zip). (This command uses the same input for training and dev set, as it is just for testing).
 
-* Creating dev and test evaluation input: to come.
+* Run `de.saar.coli.amtools.decomposition.CreateEvaluationInput` to create dev and test evaluation input. This function has the same `-dt` and `-f` parameters as the `SourceAutomataCLI` script. However, it only takes one input corpus file path as parameter `-c` (so you run it on the dev and the test set separately) and the `-o` output path parameter takes a file path (rather than folder path); the file name should end with `.amconll`. For example, try
+```
+java -cp build/libs/am-tools.jar de.saar.coli.amtools.decomposition.CreateEvaluationInput -c examples/decomposition_input/mini.dm.sdp -o examples/decomposition_input/dm_out/evaluation_input.amconll -dt DMDecompositionToolset -f
+```
 
 ## II) Neural training
 
-* Follow instructions [here](https://github.com/coli-saar/am-parser/wiki/Training-the-Parser), using the experiment config file from step 5 above.
+Follow the instructions [here](https://github.com/coli-saar/am-parser/wiki/Training-the-Parser), using the experiment config file from step 5 above.
+
+More specifically, step by step:
+i) Make sure the system requirements at the top of the page are satisfied, and that you are in the main directory of the `unsupervised2020` branch of am-parser.
+ii) Choose and/or create configuration files for your model, graph formalism and experiment. See steps 4 and 5 above. Examples and templates can be found in the `models`, `formalisms` and `experiments` folders respectively of https://github.com/coli-saar/am-parser/tree/unsupervised2020/jsonnets/unsupervised2020.
+iii) Make sure your experiment config file links to the model and formalism config files, as well as the train and dev zip files created by `SourceAutomataCLI` in Step (I), the dev (and optionally test) input amconll files created by `CreateEvaluationInput` in Step (I), and the dev (and optionally test) gold files of your dataset.
+iv) Train the parser (more options are described [here](https://github.com/coli-saar/am-parser/wiki/Training-the-Parser)):
+```
+python -u train.py <experiment config file> -s <where to save the model>  -f --file-friendly-logging  -o ' {"trainer" : {"cuda_device" :  <your cuda device>  } }'
+```
