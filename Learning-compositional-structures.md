@@ -139,11 +139,24 @@ Template [here](https://github.com/coli-saar/am-parser/blob/unsupervised2020/jso
 
 # Running the code
 
-## Decomposition
+Training the model has two steps: (I) generating the input files for training, including the tree automata (also called "decomposition") and (II) training the neural parser with the generated files.
 
-* Run `de.saar.coli.amtools.decomposition.SourceAutomataCLI` to obtain training and dev automata zip files.
+## I) Decomposition
+
+This in turn has two steps:
+
+* Run `de.saar.coli.amtools.decomposition.SourceAutomataCLI` to obtain training and dev automata zip files. The script takes these arguments: `-t` and `-d` are file paths to the input training and dev corpora respectively. These paths will be passed to your dataset reader from above (i.e. to the `readCorpus` function you built), so they can be paths to files or to directories, depending on your reader. The `-dt` argument specifies the subclass of `GraphbankDecompositionToolset` you implemented. Pass to this argument the full classpath of your subclass (if the class is in `de.saar.coli.amtools.decomposition.formalisms.toolsets`, then passing just the class name is enough). The `-s` argument specifies how many sources to use during decomposition. We recommend `-s 3` or `-s 4` depending on your graphbank (see paper). The optional `-f` flag is intended to skip expensive computation of e.g. named entity tags when creating the training/dev data, which can speed up the debugging/development cycle. For example, try running, in the base directory of am-tools (after having compiled the jar file with `gradle build`):
+```
+java -cp build/libs/am-tools.jar de.saar.coli.amtools.decomposition.SourceAutomataCLI -t examples/decomposition_input/mini.dm.sdp -d examples/decomposition_input/mini.dm.sdp -o examples/decomposition_input/dm_out/ -dt DMDecompositionToolset -s 2 -a automata -f
+``` 
+which is equivalent to
+```
+java -cp build/libs/am-tools.jar de.saar.coli.amtools.decomposition.SourceAutomataCLI -t examples/decomposition_input/mini.dm.sdp -d examples/decomposition_input/mini.dm.sdp -o examples/decomposition_input/dm_out/ -dt de.saar.coli.amtools.decomposition.formalisms.toolsets.DMDecompositionToolset -s 2 -a automata -f
+```
+and compare the runtime and output with and without the -f option.
+
 * Creating dev and test evaluation input: to come.
 
-## Neural training
+## II) Neural training
 
 * Follow instructions [here](https://github.com/coli-saar/am-parser/wiki/Training-the-Parser), using the experiment config file from step 5 above.
