@@ -131,11 +131,13 @@ Create a class that extends `de.saar.coli.amtools.evaluation.toolsets.Evaluation
 
 ### 4. Config file for graph formalism
 
-Template [here](https://github.com/coli-saar/am-parser/blob/unsupervised2020/jsonnets/unsupervised2020/formalisms/template.libsonnet).
+This `.libsonnet` file contains information about the graph formalism (in particular, how to apply evaluation metrics). The idea is that it will generalize across experiments, as long as the graph formalism stays the same. You can find a template with instructions [here](https://github.com/coli-saar/am-parser/blob/unsupervised2020/jsonnets/unsupervised2020/formalisms/template.libsonnet). We highly recommend looking at some of the example files in the [same folder](https://github.com/coli-saar/am-parser/blob/unsupervised2020/jsonnets/unsupervised2020/formalisms/).
 
 ### 5. Config file for experiment
 
-Template [here](https://github.com/coli-saar/am-parser/blob/unsupervised2020/jsonnets/unsupervised2020/experiments/template.jsonnet).
+This `.jsonnet` file contains information about a specific experiment and ties everything together: what neural model to use, what graph formalism, input data etc. You can find a template with instructions [here](https://github.com/coli-saar/am-parser/blob/unsupervised2020/jsonnets/unsupervised2020/experiments/template.jsonnet). We highly recommend looking at some of the example files in the [same folder](https://github.com/coli-saar/am-parser/blob/unsupervised2020/jsonnets/unsupervised2020/experiments/).
+
+This experiment config file also links to a model config file. You can use our premade [default model config](https://github.com/coli-saar/am-parser/blob/unsupervised2020/jsonnets/unsupervised2020/models/default2021.libsonnet), or [one for toy datasets](https://github.com/coli-saar/am-parser/blob/unsupervised2020/jsonnets/unsupervised2020/models/toy.libsonnet) when you just want to test things on a couple of sentences.
 
 # Running the code
 
