@@ -131,7 +131,7 @@ Create a class that extends `de.saar.coli.amtools.evaluation.toolsets.Evaluation
 
 ### 4. Config file for graph formalism
 
-This `.libsonnet` file contains information about the graph formalism (in particular, how to apply evaluation metrics). The idea is that it will generalize across experiments, as long as the graph formalism stays the same. You can find a template with instructions [here](https://github.com/coli-saar/am-parser/blob/unsupervised2020/jsonnets/unsupervised2020/formalisms/template.libsonnet). We highly recommend looking at some of the example files in the [same folder](https://github.com/coli-saar/am-parser/blob/unsupervised2020/jsonnets/unsupervised2020/formalisms/).
+This `.libsonnet` file contains information about the graph formalism, in particular, how to apply evaluation metrics. This is also where you call the `EvaluationToolset` subclass you made in Step 3. The idea is that it will generalize across experiments, as long as the graph formalism stays the same. You can find a template with instructions [here](https://github.com/coli-saar/am-parser/blob/unsupervised2020/jsonnets/unsupervised2020/formalisms/template.libsonnet). We highly recommend looking at some of the example files in the [same folder](https://github.com/coli-saar/am-parser/blob/unsupervised2020/jsonnets/unsupervised2020/formalisms/).
 
 ### 5. Config file for experiment
 
