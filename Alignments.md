@@ -15,7 +15,7 @@ There are several constructors for the alignment class, in practice we recommend
     Alignment(Set<String> nodes, int index, String lexicalNode)
     Alignment(String nn, int index)
 
-The first aligns a set of nodes to a single word (with 0-based index) and specifies a single lexical node. The second is convenient when the alignment contains only a single node with name `nn`; it uses a singleton set containing just that node as its node set and automatically uses this same node as the lexical node. The reason why these are particularly useful is due to the assumptions 3 and 4 [below](https://aclanthology.org/2021.spnlp-1.3.pdf)
+The first aligns a set of nodes to a single word (with 0-based index) and specifies a single lexical node. The second is convenient when the alignment contains only a single node with name `nn`; it uses a singleton set containing just that node as its node set and automatically uses this same node as the lexical node. The reason why these are particularly useful is due to the assumptions 3 and 4 [below](https://github.com/coli-saar/am-parser/wiki/Alignments#alignment-requirements-for-the-parser)
 
 You can find more info and examples in the `Alignment` paragraph [here](https://github.com/coli-saar/am-parser/wiki/Learning-compositional-structures#1-dataset-reader-class-graphbankdecompositiontoolset).
 
@@ -35,4 +35,8 @@ The AM parser makes some assumptions about the set of alignments between the gra
 5. In each alignment, the nodes must form a connected subgraph.
 6. In each alignment, there can be at most one node that has incident edges that are not part of its blob (see e.g. Section 4.1 [here](https://aclanthology.org/2021.spnlp-1.3.pdf) for a definition of blobs). This is because all such edges would be "outside" the graph constant defined by the alignment and would need to attach at the root of the constant; and the constant can have only one root.
 
+If the alignments on your graphbank do not match these conditions, you may be able to still satisfy them with some pre- and postprocessing steps, such as contracting a span of tokens into one special token (we do this for AMR). We also found that the parser has good performance even when some graphs are skipped in the training corpus due to violating these requirements. For example, some (<5%) of the graphs in the AMR corpora violate assumptions 4, 5 or 6.
+
 ## AMR aligner
+
+We used our own rule-based aligner in our experiments for AMR. The code is [here](https://github.com/coli-saar/am-tools/blob/master/src/main/java/de/saar/coli/amrtagging/formalisms/amr/tools/aligner/Aligner.java). It gets used in the [AMR preprocessing routine](https://github.com/coli-saar/am-parser/wiki/Converting-individual-formalisms-to-AM-CoNLL#amr).
