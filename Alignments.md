@@ -15,7 +15,7 @@ There are several constructors for the alignment class, in practice we recommend
     Alignment(Set<String> nodes, int index, String lexicalNode)
     Alignment(String nn, int index)
 
-The first aligns a set of nodes to a single word (with 0-based index) and specifies a single lexical node. The second is convenient when the alignment contains only a single node with name `nn`; it uses a singleton set containing just that node as its node set and automatically uses this same node as the lexical node. The reason why these are particularly useful is due to the assumptions 3 and 4 [below](TODO)
+The first aligns a set of nodes to a single word (with 0-based index) and specifies a single lexical node. The second is convenient when the alignment contains only a single node with name `nn`; it uses a singleton set containing just that node as its node set and automatically uses this same node as the lexical node. The reason why these are particularly useful is due to the assumptions 3 and 4 [below](https://aclanthology.org/2021.spnlp-1.3.pdf)
 
 You can find more info and examples in the `Alignment` paragraph [here](https://github.com/coli-saar/am-parser/wiki/Learning-compositional-structures#1-dataset-reader-class-graphbankdecompositiontoolset).
 
