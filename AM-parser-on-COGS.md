@@ -1,17 +1,25 @@
 # AM parser on COGS
 
-**under construction (May 2022)**
+**under construction (July 2022)**
+missing:
+- describe old setup (not using docker)
+- more detailed reproduction steps (training scripts and options, explain log file format etc)
+- port content from old readme in scripts folder
 
-**TL;DR** Code documentation for the AM parser experiments in [Weißenhorn et al. (2022)](https://arxiv.org/abs/2202.11937).
+**TL;DR** Code documentation for the AM parser experiments on the COGS dataset of Kim and Linzen (2020).
 
 
 This site describes how the AM parser (based on the version presented in [Groschwitz et al. 2021](https://aclanthology.org/2021.spnlp-1.3/))
 was adapted to the COGS dataset of [Kim and Linzen (2020)](https://aclanthology.org/2020.emnlp-main.731/) targeting compositional generalization.
 The COGS corpus contains neo-Davidsonian-inspired logical forms as meaning representation which needed to be converted to graphs first.
 
-## Corresponding paper
+## Corresponding papers
 
 - Pia Weißenhorn, Yuekun Yao, Lucia Donatelli, Alexander Koller (2022) _Compositional Generalization Requires Compositional Parsers_ [arXiv:`2202.11937 [cs.CL]`](https://arxiv.org/abs/2202.11937)
+- Pia Weißenhorn, Lucia Donatelli, Alexander Koller (2022) _Compositional generalization with a broad-coverage semantic parser_ To be presented at [*SEM2022](https://sites.google.com/view/starsem2022/home), co-located with NAACL2022.
+- Pia Weißenhorn (2022) _Investigations on what makes compositional generalization challenging_. Master's Thesis, Saarland University, Germany. (Supervisors: Alexander Koller and Lucia Donatelli)
+
+Note: Extending the AM parser to COGS has been pursued as part of Pia Weißenhorn's master thesis. In the process of writing this thesis, two papers were published (on arXiv and at *SEM) describing some of the thesis' findings.
 
 ## Reproduction steps
 
@@ -27,7 +35,7 @@ Both cogs branches (am-tools, am-parser) were branched off from Groschwitz et al
 Furthermore an `am-tools.jar` from the main branch is needed, as this contains the most recent version of the Astar decoder (including a bug fix important for COGS specifically: punctuation should be ignored). For more details on code versions, see below.
 
 
-Please see the main readme and sites for installing necessary dependencies for the repositories.
+Please see the main readme (note: no longer valid, this happened before we started with docker) and sites for installing necessary dependencies for the repositories.
 
 Previously, parts of the documentation for AM parser's COGS experiments have been written [here](https://github.com/coli-saar/am-parser/tree/cogs_unsupervised/scripts/cogs2021), and need to be copied and revised to this wiki page.
 **to do**: add more documentation on how to reproduce results and what files are important for this.
@@ -120,6 +128,7 @@ Note that a similar graph conversion was developed concurrently to our work by [
 
 - own publications regarding COGS:
   - Pia Weißenhorn, Yuekun Yao, Lucia Donatelli, Alexander Koller (2022) _Compositional Generalization Requires Compositional Parsers_ [arXiv:`2202.11937 [cs.CL]`](https://arxiv.org/abs/2202.11937)
+  - Pia Weißenhorn, Lucia Donatelli, Alexander Koller (2022) _Compositional Generalization With a Broad-coverage Semantic Parser_ To appear at *SEM 2022, co-located with NAACL2022
   - Pia Weißenhorn (2022). _Investigations on what makes compositional generalization challenging_. Master's thesis. Saarland University, Germany.
 - The COGS dataset: Kim and Linzen (2020)
   - paper: Kim and Linzen (2020)
@@ -139,7 +148,7 @@ of [Kim & Linzen (2020)](https://www.aclweb.org/anthology/2020.emnlp-main.731/).
   - [`cogs_new_decomp` branch of the `am-tools` repo](https://github.com/coli-saar/am-tools/tree/cogs_new_decomp)
 - the [AM parser wiki](https://github.com/coli-saar/am-parser/wiki)
 - about different decoders
-  - fixed-tree decoder is described in [Groschwitz et al. 2018](https://aclanthology.org/P18-1170/), section 6.1, p.6
-  - projective Astar decoder is described in [Lindemann et al. 2020](https://aclanthology.org/2020.emnlp-main.323/), section 4, p.4
+  - the fixed-tree decoder is described in [Groschwitz et al. 2018](https://aclanthology.org/P18-1170/), section 6.1, p.6
+  - the projective Astar decoder is described in [Lindemann et al. 2020](https://aclanthology.org/2020.emnlp-main.323/), section 4, p.4
 
 
