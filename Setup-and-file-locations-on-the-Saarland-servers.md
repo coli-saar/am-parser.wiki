@@ -37,6 +37,12 @@ This activates the environment at `/proj/irtg.shadow/conda/envs/allennlp`.
 * `cd` to the cloned repository. You should now be good to run this parser.
 * To leave the environment, use `conda deactivate allennlp`.
 
+## Java version
+
+The server only has Java 8 installed. This works with the automatically downloaded am-tools.jar. However, if you want to use a self-compiled am-tools.jar (e.g. from the new_decomposition branch), this will not work, since am-tools now relies on Java 11. So you will need to e.g. use a docker setup, where you can specify the Java version yourself.
+
+One thing to note is that am-tools has a branch called java_8, which can be compiled with Java 8. At the time of this writing (November 2023), this version is up-to-date with the master branch of am-tools, except that it uses an older version of alto as a dependency.
+
 ## File locations
 
 ### Test sets for reproduction
