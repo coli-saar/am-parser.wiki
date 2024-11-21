@@ -16,7 +16,7 @@ envs_dirs:
 export LC_ALL=en_US.UTF-8
 
 # run conda
-. /proj/contrib/anaconda3/etc/profile.d/conda.sh
+. /proj/contrib/linux/anaconda3/etc/profile.d/conda.sh
 
 # for comet_ml
 export https_proxy="http://www-proxy.uni-saarland.de:3128"
